@@ -23,10 +23,22 @@ export default function TestimonialsSection() {
       company: "Tech Solutions Inc."
     },
     {
+      quote: "Their VAPT services identified critical vulnerabilities we didn't know existed. The comprehensive security audit and penetration testing helped us achieve compliance and significantly strengthen our security posture. Highly professional team.",
+      author: "David Martinez",
+      role: "Chief Information Security Officer",
+      company: "SecureBank Financial"
+    },
+    {
       quote: "The consulting services transformed our IT infrastructure. Their expertise in cloud migration saved us months of work and significant costs.",
       author: "Michael Chen",
       role: "CTO",
       company: "Global Finance Corp."
+    },
+    {
+      quote: "We engaged them for a complete software product development project. From initial concept to deployment, their team delivered a robust, scalable solution that exceeded our expectations. The mobile and web applications they built are now core to our business operations.",
+      author: "Jennifer Williams",
+      role: "CEO",
+      company: "HealthTech Innovations"
     },
     {
       quote: "Their training program upskilled our entire IT department. The instructors are industry experts and the curriculum is cutting-edge.",
