@@ -6,7 +6,12 @@ This is a full-stack web application for Efficient IT Consulting, an enterprise 
 
 ## Recent Changes (November 8, 2025)
 
-**Success Stories and Blogs CMS** (Latest):
+**Updated Branding Assets** (Latest):
+- Replaced favicon with new blue hexagonal icon design
+- Updated navigation logo with professional "EFFICIENT IT CONSULTING" branding
+- Enhanced visual identity throughout the website
+
+**Success Stories and Blogs CMS**:
 - Added comprehensive content management system for Success Stories and Blogs with media support
 - Database schema expanded:
   - `success_stories` table: title, content, author, mediaType, mediaPath, active, createdAt
