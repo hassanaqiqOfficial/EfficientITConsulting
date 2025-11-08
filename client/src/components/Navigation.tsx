@@ -3,7 +3,7 @@ import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Moon, Sun, Menu, X } from "lucide-react";
 import { useTheme } from "./ThemeProvider";
-import logoImage from "@assets/generated_images/Professional_Efficient_IT_logo_0e357df0.png";
+import logoImage from "../assets/logo.png";
 
 export default function Navigation() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -38,15 +38,12 @@ export default function Navigation() {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 md:h-20">
-          <Link href="/" className="flex items-center space-x-3" data-testid="link-home">
+          <Link href="/" className="flex items-center" data-testid="link-home">
             <img 
               src={logoImage} 
-              alt="Efficient IT Logo" 
-              className="h-10 w-10 object-contain"
+              alt="Efficient IT Consulting Logo" 
+              className="h-12 md:h-14 object-contain"
             />
-            <div className="text-2xl font-bold bg-gradient-to-r from-primary to-purple-600 bg-clip-text text-transparent">
-              Efficient IT
-            </div>
           </Link>
 
           <div className="hidden md:flex items-center space-x-1">

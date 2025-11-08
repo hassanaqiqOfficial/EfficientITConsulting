@@ -142,7 +142,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     res.json(activeAds);
   });
 
-  app.post("/api/advertisements", requireAuth, upload.single('image'), handleMulterError, async (req, res) => {
+  app.post("/api/advertisements", requireAuth, upload.single('image'), handleMulterError, async (req: Request, res: Response) => {
     try {
       const imagePath = req.file ? `/uploads/ads/${req.file.filename}` : null;
       
