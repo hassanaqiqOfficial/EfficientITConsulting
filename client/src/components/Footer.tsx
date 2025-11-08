@@ -17,31 +17,23 @@ export default function Footer() {
             <h3 className="text-lg font-semibold mb-4">Services</h3>
             <ul className="space-y-3">
               <li>
-                <Link href="/staffing">
-                  <a className="text-muted-foreground hover:text-foreground transition-colors" data-testid="link-footer-staffing">
-                    IT Staffing
-                  </a>
+                <Link href="/staffing" className="text-muted-foreground hover:text-foreground transition-colors" data-testid="link-footer-staffing">
+                  IT Staffing
                 </Link>
               </li>
               <li>
-                <Link href="/consulting">
-                  <a className="text-muted-foreground hover:text-foreground transition-colors" data-testid="link-footer-consulting">
-                    IT Consulting
-                  </a>
+                <Link href="/consulting" className="text-muted-foreground hover:text-foreground transition-colors" data-testid="link-footer-consulting">
+                  IT Consulting
                 </Link>
               </li>
               <li>
-                <Link href="/outsourcing">
-                  <a className="text-muted-foreground hover:text-foreground transition-colors" data-testid="link-footer-outsourcing">
-                    Employee Outsourcing
-                  </a>
+                <Link href="/outsourcing" className="text-muted-foreground hover:text-foreground transition-colors" data-testid="link-footer-outsourcing">
+                  Employee Outsourcing
                 </Link>
               </li>
               <li>
-                <Link href="/training">
-                  <a className="text-muted-foreground hover:text-foreground transition-colors" data-testid="link-footer-training">
-                    IT Training
-                  </a>
+                <Link href="/training" className="text-muted-foreground hover:text-foreground transition-colors" data-testid="link-footer-training">
+                  IT Training
                 </Link>
               </li>
             </ul>
@@ -51,31 +43,23 @@ export default function Footer() {
             <h3 className="text-lg font-semibold mb-4">Company</h3>
             <ul className="space-y-3">
               <li>
-                <Link href="/roles">
-                  <a className="text-muted-foreground hover:text-foreground transition-colors" data-testid="link-footer-roles">
-                    IT Roles
-                  </a>
+                <Link href="/roles" className="text-muted-foreground hover:text-foreground transition-colors" data-testid="link-footer-roles">
+                  IT Roles
                 </Link>
               </li>
               <li>
-                <Link href="/registration">
-                  <a className="text-muted-foreground hover:text-foreground transition-colors" data-testid="link-footer-registration">
-                    Training Registration
-                  </a>
+                <Link href="/registration" className="text-muted-foreground hover:text-foreground transition-colors" data-testid="link-footer-registration">
+                  Training Registration
                 </Link>
               </li>
               <li>
-                <Link href="/contact">
-                  <a className="text-muted-foreground hover:text-foreground transition-colors" data-testid="link-footer-contact">
-                    Contact Us
-                  </a>
+                <Link href="/contact" className="text-muted-foreground hover:text-foreground transition-colors" data-testid="link-footer-contact">
+                  Contact Us
                 </Link>
               </li>
               <li>
-                <Link href="/admin">
-                  <a className="text-muted-foreground hover:text-foreground transition-colors" data-testid="link-footer-admin">
-                    Admin Login
-                  </a>
+                <Link href="/admin" className="text-muted-foreground hover:text-foreground transition-colors" data-testid="link-footer-admin">
+                  Admin Login
                 </Link>
               </li>
             </ul>
