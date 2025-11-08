@@ -12,6 +12,22 @@ Preferred communication style: Simple, everyday language.
 
 ## Recent Changes (November 8, 2025)
 
+**Advertisement Management System** (Latest):
+- Implemented complete advertisement upload and management functionality in admin panel
+- Added "Create New Advertisement" form with proper validation using React Hook Form + Zod schemas
+- Form fields: Title (required), Position/Category (required), Image URL (optional), Active status toggle
+- Created `AdvertisementsSection` component that displays active ads on the home page under "Current Opportunities"
+- Added public API endpoint `/api/public/advertisements` that returns only active advertisements
+- Implemented server-side filtering via `storage.getActiveAdvertisements()` method for security
+- Real-time cache invalidation ensures ads appear/disappear immediately when created, toggled, or deleted
+- Responsive grid layout (1 column mobile, 2 tablet, 3 desktop) for advertisement cards
+- Admin can toggle active status and delete advertisements from the dashboard
+
+**Production Authentication Fix**:
+- Added `app.set('trust proxy', 1)` to fix session cookie issues behind Replit's reverse proxy
+- Sessions now persist correctly in production deployments
+- Secure cookies properly set when deployed to eitconsult.replit.app
+
 **Mobile Responsiveness Improvements**:
 - Updated HeroSection with improved responsive padding and text sizing (text-3xl sm:text-4xl md:text-5xl lg:text-6xl)
 - Reduced minimum hero height on mobile (85vh on mobile, 90vh on larger screens)
@@ -58,8 +74,10 @@ Preferred communication style: Simple, everyday language.
 **API Design**: RESTful API with the following endpoints:
 - `/api/training-registrations` - POST (public), GET/GET:id (admin-only)
 - `/api/contact-submissions` - POST (public), GET/GET:id/PATCH:id (admin-only)
-- `/api/advertisements` - Full CRUD (admin-only)
+- `/api/advertisements` - POST/GET/PATCH/DELETE (admin-only)
+- `/api/public/advertisements` - GET (public, returns only active ads)
 - `/api/auth/login` - POST for admin authentication
+- `/api/auth/logout` - POST for admin logout
 - `/api/admin/stats` - GET dashboard statistics
 
 **Authentication**: Simple session-based authentication with bcrypt password hashing. `requireAuth` middleware protects admin-only routes by checking for `req.session.userId`.
@@ -153,6 +171,29 @@ Training registrations work similarly to contact forms:
 - Data is stored via `/api/training-registrations` POST endpoint
 - Admins view and manage registrations in the Admin Dashboard
 
+### Advertisement Management Data Flow
+
+The advertisement system allows admins to create and manage promotional content displayed on the home page:
+
+1. **Admin Creates Advertisement**: In the Admin Dashboard (`/admin/dashboard`), navigate to the "Advertisements" tab and fill out the form:
+   - **Title** (required): e.g., "Senior Full Stack Developer"
+   - **Position/Category** (required): e.g., "Remote - Full Time"
+   - **Image URL** (optional): URL to an externally hosted image
+   - **Active Status** (toggle): Whether the ad should be displayed publicly
+
+2. **Data Storage**: Form submissions are validated using Zod schemas and stored via `/api/advertisements` POST endpoint in the in-memory storage (can be migrated to database).
+
+3. **Public Display**: Active advertisements are displayed on the home page under the "Current Opportunities" section via `/api/public/advertisements` GET endpoint. The public endpoint uses `storage.getActiveAdvertisements()` to return only active ads server-side for security.
+
+4. **Admin Management**: Admins can:
+   - Toggle advertisements active/inactive (immediately appears/disappears from home page)
+   - Delete advertisements
+   - View all advertisements (both active and inactive)
+
+5. **Cache Invalidation**: All advertisement mutations (create, toggle, delete) invalidate both admin and public TanStack Query caches, ensuring the home page immediately reflects changes.
+
+**Note**: The "Apply Now" button on advertisement cards directs visitors to the contact form page.
+
 ### Admin Dashboard
 
 Default admin credentials (should be changed in production):
@@ -163,4 +204,4 @@ The dashboard provides:
 - Overview statistics (total registrations, pending contacts, active ads)
 - Training registrations management
 - Contact submissions management and status tracking
-- Advertisement creation and management
+- Advertisement creation and management with real-time updates
