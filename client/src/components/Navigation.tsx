@@ -52,20 +52,22 @@ export default function Navigation() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 md:h-20">
           <Link href="/" className="flex items-center" data-testid="link-home">
-            <img 
-              src={logoImage} 
-              alt="Efficient IT Consulting Logo" 
-              className="h-12 md:h-14 object-contain"
-            />
+            <div className={`flex items-center ${!isScrolled ? 'bg-white/95 backdrop-blur-sm px-3 py-2 rounded-lg shadow-lg' : ''}`}>
+              <img 
+                src={logoImage} 
+                alt="Efficient IT Consulting Logo" 
+                className="h-10 md:h-12 object-contain"
+              />
+            </div>
           </Link>
 
           <div className="hidden md:flex items-center space-x-1">
             {topNavLinks.map((link) => (
               <Link key={link.href} href={link.href}>
                 <Button
-                  variant={location === link.href ? "secondary" : "ghost"}
+                  variant={location === link.href ? "default" : "ghost"}
                   size="sm"
-                  className={`text-sm ${!isScrolled ? 'text-white dark:text-white [text-shadow:_0_1px_3px_rgb(0_0_0_/_40%)]' : ''}`}
+                  className={`text-sm ${!isScrolled && location !== link.href ? 'text-white dark:text-white [text-shadow:_0_1px_3px_rgb(0_0_0_/_40%)]' : ''}`}
                   data-testid={`link-${link.label.toLowerCase().replace(/\s+/g, '-')}`}
                 >
                   {link.label}
@@ -76,9 +78,9 @@ export default function Navigation() {
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button
-                  variant={isServicePageActive ? "secondary" : "ghost"}
+                  variant={isServicePageActive ? "default" : "ghost"}
                   size="sm"
-                  className={`text-sm ${!isScrolled ? 'text-white dark:text-white [text-shadow:_0_1px_3px_rgb(0_0_0_/_40%)]' : ''}`}
+                  className={`text-sm ${!isScrolled && !isServicePageActive ? 'text-white dark:text-white [text-shadow:_0_1px_3px_rgb(0_0_0_/_40%)]' : ''}`}
                   data-testid="dropdown-services"
                 >
                   Services
@@ -158,7 +160,7 @@ export default function Navigation() {
             {topNavLinks.map((link) => (
               <Link key={link.href} href={link.href}>
                 <Button
-                  variant={location === link.href ? "secondary" : "ghost"}
+                  variant={location === link.href ? "default" : "ghost"}
                   className="w-full justify-start"
                   onClick={() => setIsMobileMenuOpen(false)}
                   data-testid={`mobile-link-${link.label.toLowerCase().replace(/\s+/g, '-')}`}
@@ -173,7 +175,7 @@ export default function Navigation() {
               {serviceLinks.map((link) => (
                 <Link key={link.href} href={link.href}>
                   <Button
-                    variant={location === link.href ? "secondary" : "ghost"}
+                    variant={location === link.href ? "default" : "ghost"}
                     className="w-full justify-start pl-6"
                     onClick={() => setIsMobileMenuOpen(false)}
                     data-testid={`mobile-link-${link.label.toLowerCase().replace(/\s+/g, '-')}`}
