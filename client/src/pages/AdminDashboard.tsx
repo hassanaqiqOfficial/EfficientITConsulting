@@ -1,0 +1,267 @@
+import { useState } from "react";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Badge } from "@/components/ui/badge";
+import { Switch } from "@/components/ui/switch";
+import { 
+  BarChart3, 
+  Users, 
+  FileText, 
+  MessageSquare, 
+  Upload,
+  Eye,
+  Trash2,
+  LogOut
+} from "lucide-react";
+import { useLocation } from "wouter";
+
+export default function AdminDashboard() {
+  const [, setLocation] = useLocation();
+  const [activeTab, setActiveTab] = useState("overview");
+
+  //todo: remove mock functionality
+  const stats = {
+    registrations: 47,
+    contacts: 23,
+    activeAds: 3
+  };
+
+  const mockRegistrations = [
+    { id: 1, name: "John Doe", email: "john@example.com", course: "Cyber Security", date: "2024-01-15" },
+    { id: 2, name: "Jane Smith", email: "jane@example.com", course: "Cloud Computing", date: "2024-01-14" },
+    { id: 3, name: "Mike Johnson", email: "mike@example.com", course: "AI", date: "2024-01-13" }
+  ];
+
+  const mockContacts = [
+    { id: 1, name: "Sarah Williams", subject: "IT Staffing", date: "2024-01-15", status: "new" },
+    { id: 2, name: "Tom Brown", subject: "Consulting", date: "2024-01-14", status: "replied" },
+    { id: 3, name: "Emily Davis", subject: "Training", date: "2024-01-13", status: "new" }
+  ];
+
+  const mockAds = [
+    { id: 1, title: "Homepage Hero Banner", position: "hero", active: true },
+    { id: 2, title: "Training Promotion", position: "sidebar", active: true },
+    { id: 3, title: "Special Offer", position: "footer", active: false }
+  ];
+
+  const handleLogout = () => {
+    console.log("Admin logged out");
+    setLocation("/admin");
+  };
+
+  return (
+    <div className="min-h-screen bg-muted/30">
+      <div className="border-b bg-background">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+          <div className="flex items-center justify-between">
+            <div>
+              <h1 className="text-2xl font-bold">Admin Dashboard</h1>
+              <p className="text-sm text-muted-foreground">Manage your IT consulting platform</p>
+            </div>
+            <Button variant="outline" onClick={handleLogout} data-testid="button-logout">
+              <LogOut className="h-4 w-4 mr-2" />
+              Logout
+            </Button>
+          </div>
+        </div>
+      </div>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+          <Card className="overflow-visible">
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+              <CardTitle className="text-sm font-medium">Training Registrations</CardTitle>
+              <Users className="h-4 w-4 text-muted-foreground" />
+            </CardHeader>
+            <CardContent>
+              <div className="text-2xl font-bold" data-testid="text-registrations-count">{stats.registrations}</div>
+              <p className="text-xs text-muted-foreground">Total students registered</p>
+            </CardContent>
+          </Card>
+
+          <Card className="overflow-visible">
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+              <CardTitle className="text-sm font-medium">Contact Submissions</CardTitle>
+              <MessageSquare className="h-4 w-4 text-muted-foreground" />
+            </CardHeader>
+            <CardContent>
+              <div className="text-2xl font-bold" data-testid="text-contacts-count">{stats.contacts}</div>
+              <p className="text-xs text-muted-foreground">Pending inquiries</p>
+            </CardContent>
+          </Card>
+
+          <Card className="overflow-visible">
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+              <CardTitle className="text-sm font-medium">Active Advertisements</CardTitle>
+              <BarChart3 className="h-4 w-4 text-muted-foreground" />
+            </CardHeader>
+            <CardContent>
+              <div className="text-2xl font-bold" data-testid="text-ads-count">{stats.activeAds}</div>
+              <p className="text-xs text-muted-foreground">Currently running</p>
+            </CardContent>
+          </Card>
+        </div>
+
+        <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-4">
+          <TabsList>
+            <TabsTrigger value="overview" data-testid="tab-overview">Overview</TabsTrigger>
+            <TabsTrigger value="registrations" data-testid="tab-registrations">Registrations</TabsTrigger>
+            <TabsTrigger value="contacts" data-testid="tab-contacts">Contact Forms</TabsTrigger>
+            <TabsTrigger value="ads" data-testid="tab-ads">Advertisements</TabsTrigger>
+          </TabsList>
+
+          <TabsContent value="overview" className="space-y-4">
+            <Card className="overflow-visible">
+              <CardHeader>
+                <CardTitle>Recent Activity</CardTitle>
+                <CardDescription>Latest submissions and updates</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center space-x-3">
+                      <Users className="h-5 w-5 text-primary" />
+                      <div>
+                        <p className="font-medium">New training registration</p>
+                        <p className="text-sm text-muted-foreground">John Doe - Cyber Security</p>
+                      </div>
+                    </div>
+                    <span className="text-sm text-muted-foreground">2 hours ago</span>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center space-x-3">
+                      <MessageSquare className="h-5 w-5 text-primary" />
+                      <div>
+                        <p className="font-medium">New contact inquiry</p>
+                        <p className="text-sm text-muted-foreground">Sarah Williams - IT Staffing</p>
+                      </div>
+                    </div>
+                    <span className="text-sm text-muted-foreground">5 hours ago</span>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </TabsContent>
+
+          <TabsContent value="registrations">
+            <Card className="overflow-visible">
+              <CardHeader>
+                <CardTitle>Training Registrations</CardTitle>
+                <CardDescription>Manage student registrations</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-4">
+                  {mockRegistrations.map((reg) => (
+                    <div key={reg.id} className="flex items-center justify-between border-b pb-4 last:border-0">
+                      <div>
+                        <p className="font-medium">{reg.name}</p>
+                        <p className="text-sm text-muted-foreground">{reg.email}</p>
+                        <Badge variant="secondary" className="mt-1">{reg.course}</Badge>
+                      </div>
+                      <div className="text-right">
+                        <p className="text-sm text-muted-foreground">{reg.date}</p>
+                        <Button size="sm" variant="ghost" className="mt-1" data-testid={`button-view-registration-${reg.id}`}>
+                          <Eye className="h-4 w-4 mr-1" />
+                          View
+                        </Button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+          </TabsContent>
+
+          <TabsContent value="contacts">
+            <Card className="overflow-visible">
+              <CardHeader>
+                <CardTitle>Contact Form Submissions</CardTitle>
+                <CardDescription>Review and respond to inquiries</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-4">
+                  {mockContacts.map((contact) => (
+                    <div key={contact.id} className="flex items-center justify-between border-b pb-4 last:border-0">
+                      <div>
+                        <p className="font-medium">{contact.name}</p>
+                        <p className="text-sm text-muted-foreground">{contact.subject}</p>
+                        <Badge variant={contact.status === "new" ? "default" : "secondary"} className="mt-1">
+                          {contact.status === "new" ? "New" : "Replied"}
+                        </Badge>
+                      </div>
+                      <div className="text-right">
+                        <p className="text-sm text-muted-foreground">{contact.date}</p>
+                        <Button size="sm" variant="ghost" className="mt-1" data-testid={`button-view-contact-${contact.id}`}>
+                          <Eye className="h-4 w-4 mr-1" />
+                          View
+                        </Button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+          </TabsContent>
+
+          <TabsContent value="ads" className="space-y-4">
+            <Card className="overflow-visible">
+              <CardHeader>
+                <CardTitle>Upload New Advertisement</CardTitle>
+                <CardDescription>Add banners and promotional content</CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div className="space-y-2">
+                  <Label htmlFor="adTitle">Advertisement Title</Label>
+                  <Input id="adTitle" placeholder="Enter title" data-testid="input-ad-title" />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="adImage">Upload Image</Label>
+                  <div className="border-2 border-dashed rounded-lg p-8 text-center">
+                    <Upload className="h-8 w-8 mx-auto text-muted-foreground mb-2" />
+                    <p className="text-sm text-muted-foreground">Click to upload or drag and drop</p>
+                    <Input id="adImage" type="file" className="hidden" />
+                  </div>
+                </div>
+                <Button data-testid="button-upload-ad">
+                  <Upload className="h-4 w-4 mr-2" />
+                  Upload Advertisement
+                </Button>
+              </CardContent>
+            </Card>
+
+            <Card className="overflow-visible">
+              <CardHeader>
+                <CardTitle>Active Advertisements</CardTitle>
+                <CardDescription>Manage existing ads</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-4">
+                  {mockAds.map((ad) => (
+                    <div key={ad.id} className="flex items-center justify-between border-b pb-4 last:border-0">
+                      <div>
+                        <p className="font-medium">{ad.title}</p>
+                        <Badge variant="outline" className="mt-1">{ad.position}</Badge>
+                      </div>
+                      <div className="flex items-center space-x-3">
+                        <div className="flex items-center space-x-2">
+                          <Label htmlFor={`ad-active-${ad.id}`} className="text-sm">Active</Label>
+                          <Switch id={`ad-active-${ad.id}`} checked={ad.active} data-testid={`switch-ad-${ad.id}`} />
+                        </div>
+                        <Button size="sm" variant="ghost" data-testid={`button-delete-ad-${ad.id}`}>
+                          <Trash2 className="h-4 w-4" />
+                        </Button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+          </TabsContent>
+        </Tabs>
+      </div>
+    </div>
+  );
+}

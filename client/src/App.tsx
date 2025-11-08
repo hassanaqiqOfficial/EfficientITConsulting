@@ -3,28 +3,72 @@ import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { ThemeProvider } from "@/components/ThemeProvider";
+import Navigation from "@/components/Navigation";
+import Footer from "@/components/Footer";
+import HomePage from "@/pages/HomePage";
+import StaffingPage from "@/pages/StaffingPage";
+import ConsultingPage from "@/pages/ConsultingPage";
+import OutsourcingPage from "@/pages/OutsourcingPage";
+import TrainingPage from "@/pages/TrainingPage";
+import RolesPage from "@/pages/RolesPage";
+import RegistrationPage from "@/pages/RegistrationPage";
+import ContactPage from "@/pages/ContactPage";
+import AdminLogin from "@/pages/AdminLogin";
+import AdminDashboard from "@/pages/AdminDashboard";
 import NotFound from "@/pages/not-found";
 
 function Router() {
   return (
     <Switch>
-      {/* Add pages below */}
-      {/* <Route path="/" component={Home}/> */}
-      {/* Fallback to 404 */}
+      <Route path="/" component={HomePage} />
+      <Route path="/staffing" component={StaffingPage} />
+      <Route path="/consulting" component={ConsultingPage} />
+      <Route path="/outsourcing" component={OutsourcingPage} />
+      <Route path="/training" component={TrainingPage} />
+      <Route path="/roles" component={RolesPage} />
+      <Route path="/registration" component={RegistrationPage} />
+      <Route path="/contact" component={ContactPage} />
+      <Route path="/admin" component={AdminLogin} />
+      <Route path="/admin/dashboard" component={AdminDashboard} />
       <Route component={NotFound} />
     </Switch>
   );
 }
 
-function App() {
+function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <QueryClientProvider client={queryClient}>
-      <TooltipProvider>
-        <Toaster />
-        <Router />
-      </TooltipProvider>
-    </QueryClientProvider>
+    <>
+      <Navigation />
+      {children}
+      <Footer />
+    </>
   );
 }
 
-export default App;
+export default function App() {
+  return (
+    <QueryClientProvider client={queryClient}>
+      <ThemeProvider>
+        <TooltipProvider>
+          <Switch>
+            <Route path="/admin" component={AdminLogin} />
+            <Route path="/admin/dashboard" component={AdminDashboard} />
+            <Route path="/registration">
+              <RegistrationPage />
+            </Route>
+            <Route path="/contact">
+              <ContactPage />
+            </Route>
+            <Route>
+              <Layout>
+                <Router />
+              </Layout>
+            </Route>
+          </Switch>
+          <Toaster />
+        </TooltipProvider>
+      </ThemeProvider>
+    </QueryClientProvider>
+  );
+}

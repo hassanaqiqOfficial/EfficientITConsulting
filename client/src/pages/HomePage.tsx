@@ -1,0 +1,94 @@
+import HeroSection from "@/components/HeroSection";
+import ServiceCard from "@/components/ServiceCard";
+import StatisticsSection from "@/components/StatisticsSection";
+import TestimonialsSection from "@/components/TestimonialsSection";
+import TrustIndicators from "@/components/TrustIndicators";
+import { Users, Lightbulb, Globe, GraduationCap } from "lucide-react";
+import heroImage from "@assets/generated_images/Premium_office_IT_collaboration_hero_2692a8f3.png";
+
+export default function HomePage() {
+  const services = [
+    {
+      icon: Users,
+      title: "IT Staffing",
+      description: "Scalable staffing solutions with access to global talent pool and flexible hiring models",
+      features: [
+        "Access to Global Talent Pool",
+        "Contractor, Contract-to-Hire & FTE",
+        "Reduced Hiring Time",
+        "Cost-Effective Solutions"
+      ],
+      href: "/staffing"
+    },
+    {
+      icon: Lightbulb,
+      title: "IT Consulting",
+      description: "Expert consulting services to optimize infrastructure and ensure business continuity",
+      features: [
+        "Infrastructure Optimization",
+        "Technology Implementation",
+        "Cyber Security Review",
+        "Business Continuity Planning"
+      ],
+      href: "/consulting"
+    },
+    {
+      icon: Globe,
+      title: "Employee Outsourcing",
+      description: "Strategic workforce solutions to meet your evolving business needs efficiently",
+      features: [
+        "Global Workforce Access",
+        "Cost Optimization",
+        "Scalable Solutions",
+        "Quality Assurance"
+      ],
+      href: "/outsourcing"
+    },
+    {
+      icon: GraduationCap,
+      title: "IT Training",
+      description: "Subsidized job-oriented IT training with placement opportunities across key technologies",
+      features: [
+        "Pay What You Can Afford",
+        "Industry Expert Instructors",
+        "Hands-On Learning",
+        "Job Placement Opportunities"
+      ],
+      href: "/training"
+    }
+  ];
+
+  return (
+    <div>
+      <HeroSection
+        title="Enterprise IT Solutions That Drive Success"
+        subtitle="Premier staffing, consulting, and training services for Fortune 500 companies worldwide. 20+ years of excellence in delivering technology talent and expertise."
+        primaryCta={{ text: "Get Started", href: "/contact" }}
+        secondaryCta={{ text: "View Services", href: "/staffing" }}
+        backgroundImage={heroImage}
+        showTrustIndicators={true}
+      />
+
+      <section className="py-16 lg:py-24 bg-background">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl sm:text-4xl font-bold mb-4">Our Services</h2>
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+              Comprehensive IT solutions tailored to your organization's needs
+            </p>
+          </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {services.map((service, index) => (
+              <ServiceCard key={index} {...service} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <StatisticsSection />
+      <TestimonialsSection />
+      <TrustIndicators />
+    </div>
+  );
+}
