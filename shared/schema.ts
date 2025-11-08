@@ -63,6 +63,29 @@ export const itRoles = pgTable("it_roles", {
   createdAt: timestamp("created_at").notNull().defaultNow(),
 });
 
+export const successStories = pgTable("success_stories", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  title: text("title").notNull(),
+  content: text("content").notNull(),
+  author: text("author").notNull(),
+  mediaType: text("media_type"),
+  mediaPath: text("media_path"),
+  active: boolean("active").notNull().default(true),
+  createdAt: timestamp("created_at").notNull().defaultNow(),
+});
+
+export const blogs = pgTable("blogs", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  title: text("title").notNull(),
+  content: text("content").notNull(),
+  author: text("author").notNull(),
+  excerpt: text("excerpt").notNull(),
+  mediaType: text("media_type"),
+  mediaPath: text("media_path"),
+  active: boolean("active").notNull().default(true),
+  createdAt: timestamp("created_at").notNull().defaultNow(),
+});
+
 export const insertUserSchema = createInsertSchema(users).pick({
   username: true,
   password: true,
@@ -94,6 +117,18 @@ export const insertItRoleSchema = createInsertSchema(itRoles).omit({
   createdAt: true,
 });
 
+export const insertSuccessStorySchema = createInsertSchema(successStories).omit({
+  id: true,
+  createdAt: true,
+  mediaPath: true,
+});
+
+export const insertBlogSchema = createInsertSchema(blogs).omit({
+  id: true,
+  createdAt: true,
+  mediaPath: true,
+});
+
 export type InsertUser = z.infer<typeof insertUserSchema>;
 export type User = typeof users.$inferSelect;
 
@@ -111,3 +146,9 @@ export type Training = typeof trainings.$inferSelect;
 
 export type InsertItRole = z.infer<typeof insertItRoleSchema>;
 export type ItRole = typeof itRoles.$inferSelect;
+
+export type InsertSuccessStory = z.infer<typeof insertSuccessStorySchema>;
+export type SuccessStory = typeof successStories.$inferSelect;
+
+export type InsertBlog = z.infer<typeof insertBlogSchema>;
+export type Blog = typeof blogs.$inferSelect;
