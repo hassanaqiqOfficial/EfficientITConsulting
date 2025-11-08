@@ -1,13 +1,147 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
+import { 
+  insertTrainingRegistrationSchema,
+  insertContactSubmissionSchema,
+  insertAdvertisementSchema,
+  insertUserSchema
+} from "@shared/schema";
 
 export async function registerRoutes(app: Express): Promise<Server> {
-  // put application routes here
-  // prefix all routes with /api
+  app.post("/api/training-registrations", async (req, res) => {
+    try {
+      const data = insertTrainingRegistrationSchema.parse(req.body);
+      const registration = await storage.createTrainingRegistration(data);
+      res.json(registration);
+    } catch (error) {
+      res.status(400).json({ error: "Invalid registration data" });
+    }
+  });
 
-  // use storage to perform CRUD operations on the storage interface
-  // e.g. storage.insertUser(user) or storage.getUserByUsername(username)
+  app.get("/api/training-registrations", async (req, res) => {
+    const registrations = await storage.getTrainingRegistrations();
+    res.json(registrations);
+  });
+
+  app.get("/api/training-registrations/:id", async (req, res) => {
+    const registration = await storage.getTrainingRegistration(req.params.id);
+    if (!registration) {
+      return res.status(404).json({ error: "Registration not found" });
+    }
+    res.json(registration);
+  });
+
+  app.post("/api/contact-submissions", async (req, res) => {
+    try {
+      const data = insertContactSubmissionSchema.parse(req.body);
+      const submission = await storage.createContactSubmission(data);
+      res.json(submission);
+    } catch (error) {
+      res.status(400).json({ error: "Invalid contact data" });
+    }
+  });
+
+  app.get("/api/contact-submissions", async (req, res) => {
+    const submissions = await storage.getContactSubmissions();
+    res.json(submissions);
+  });
+
+  app.get("/api/contact-submissions/:id", async (req, res) => {
+    const submission = await storage.getContactSubmission(req.params.id);
+    if (!submission) {
+      return res.status(404).json({ error: "Submission not found" });
+    }
+    res.json(submission);
+  });
+
+  app.patch("/api/contact-submissions/:id/status", async (req, res) => {
+    const { status } = req.body;
+    if (!status) {
+      return res.status(400).json({ error: "Status is required" });
+    }
+    
+    const updated = await storage.updateContactSubmissionStatus(req.params.id, status);
+    if (!updated) {
+      return res.status(404).json({ error: "Submission not found" });
+    }
+    res.json(updated);
+  });
+
+  app.post("/api/advertisements", async (req, res) => {
+    try {
+      const data = insertAdvertisementSchema.parse(req.body);
+      const ad = await storage.createAdvertisement(data);
+      res.json(ad);
+    } catch (error) {
+      res.status(400).json({ error: "Invalid advertisement data" });
+    }
+  });
+
+  app.get("/api/advertisements", async (req, res) => {
+    const ads = await storage.getAdvertisements();
+    res.json(ads);
+  });
+
+  app.get("/api/advertisements/:id", async (req, res) => {
+    const ad = await storage.getAdvertisement(req.params.id);
+    if (!ad) {
+      return res.status(404).json({ error: "Advertisement not found" });
+    }
+    res.json(ad);
+  });
+
+  app.patch("/api/advertisements/:id/status", async (req, res) => {
+    const { active } = req.body;
+    if (active === undefined) {
+      return res.status(400).json({ error: "Active status is required" });
+    }
+    
+    const updated = await storage.updateAdvertisementStatus(req.params.id, active);
+    if (!updated) {
+      return res.status(404).json({ error: "Advertisement not found" });
+    }
+    res.json(updated);
+  });
+
+  app.delete("/api/advertisements/:id", async (req, res) => {
+    const deleted = await storage.deleteAdvertisement(req.params.id);
+    if (!deleted) {
+      return res.status(404).json({ error: "Advertisement not found" });
+    }
+    res.json({ success: true });
+  });
+
+  app.post("/api/auth/login", async (req, res) => {
+    const { username, password } = req.body;
+    
+    if (!username || !password) {
+      return res.status(400).json({ error: "Username and password required" });
+    }
+
+    const user = await storage.getUserByUsername(username);
+    
+    if (!user || user.password !== password) {
+      return res.status(401).json({ error: "Invalid credentials" });
+    }
+
+    res.json({ 
+      success: true, 
+      user: { id: user.id, username: user.username } 
+    });
+  });
+
+  app.get("/api/admin/stats", async (req, res) => {
+    const registrations = await storage.getTrainingRegistrations();
+    const contacts = await storage.getContactSubmissions();
+    const ads = await storage.getAdvertisements();
+    
+    res.json({
+      registrations: registrations.length,
+      contacts: contacts.filter(c => c.status === "new").length,
+      activeAds: ads.filter(a => a.active).length
+    });
+  });
 
   const httpServer = createServer(app);
 
