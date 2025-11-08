@@ -1,0 +1,167 @@
+GET
+https://eitconsult.replit.app/api/admin/stats
+[HTTP/3 401  317ms]
+
+XHRGET
+https://eitconsult.replit.app/api/training-registrations
+[HTTP/3 401  334ms]
+
+XHRGET
+https://eitconsult.replit.app/api/contact-submissions
+[HTTP/3 401  335ms]
+
+XHRGET
+https://eitconsult.replit.app/api/advertisements
+[HTTP/3 401  345ms]
+
+Error: Minified React error #300; visit https://reactjs.org/docs/error-decoder.html?invariant=300 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.
+    rd https://eitconsult.replit.app/assets/index-DdC4O8YP.js:38
+    _c https://eitconsult.replit.app/assets/index-DdC4O8YP.js:40
+    M0 https://eitconsult.replit.app/assets/index-DdC4O8YP.js:40
+    I0 https://eitconsult.replit.app/assets/index-DdC4O8YP.js:40
+    K2 https://eitconsult.replit.app/assets/index-DdC4O8YP.js:40
+    ya https://eitconsult.replit.app/assets/index-DdC4O8YP.js:40
+    Hc https://eitconsult.replit.app/assets/index-DdC4O8YP.js:40
+    lp https://eitconsult.replit.app/assets/index-DdC4O8YP.js:40
+    tr https://eitconsult.replit.app/assets/index-DdC4O8YP.js:38
+    ct https://eitconsult.replit.app/assets/index-DdC4O8YP.js:40
+    ct https://eitconsult.replit.app/assets/index-DdC4O8YP.js:40
+    Dt https://eitconsult.replit.app/assets/index-DdC4O8YP.js:40
+    Zm https://eitconsult.replit.app/assets/index-DdC4O8YP.js:38
+    Ym https://eitconsult.replit.app/assets/index-DdC4O8YP.js:38
+    batchCalls https://eitconsult.replit.app/assets/index-DdC4O8YP.js:48
+    n https://eitconsult.replit.app/assets/index-DdC4O8YP.js:48
+    i https://eitconsult.replit.app/assets/index-DdC4O8YP.js:48
+    i https://eitconsult.replit.app/assets/index-DdC4O8YP.js:48
+    r https://eitconsult.replit.app/assets/index-DdC4O8YP.js:48
+    i https://eitconsult.replit.app/assets/index-DdC4O8YP.js:48
+    setTimeout handler*s https://eitconsult.replit.app/assets/index-DdC4O8YP.js:48
+    i https://eitconsult.replit.app/assets/index-DdC4O8YP.js:48
+    batch https://eitconsult.replit.app/assets/index-DdC4O8YP.js:48
+    sn https://eitconsult.replit.app/assets/index-DdC4O8YP.js:48
+    l https://eitconsult.replit.app/assets/index-DdC4O8YP.js:48
+    h https://eitconsult.replit.app/assets/index-DdC4O8YP.js:48
+    b https://eitconsult.replit.app/assets/index-DdC4O8YP.js:48
+    promise callback*b https://eitconsult.replit.app/assets/index-DdC4O8YP.js:48
+    start https://eitconsult.replit.app/assets/index-DdC4O8YP.js:48
+    fetch https://eitconsult.replit.app/assets/index-DdC4O8YP.js:48
+    no https://eitconsult.replit.app/assets/index-DdC4O8YP.js:48
+    onSubscribe https://eitconsult.replit.app/assets/index-DdC4O8YP.js:48
+    subscribe https://eitconsult.replit.app/assets/index-DdC4O8YP.js:48
+    pS https://eitconsult.replit.app/assets/index-DdC4O8YP.js:48
+    Ym https://eitconsult.replit.app/assets/index-DdC4O8YP.js:38
+    Va https://eitconsult.replit.app/assets/index-DdC4O8YP.js:40
+    es https://eitconsult.replit.app/assets/index-DdC4O8YP.js:40
+    q2 https://eitconsult.replit.app/assets/index-DdC4O8YP.js:40
+    ir https://eitconsult.replit.app/assets/index-DdC4O8YP.js:40
+    lp https://eitconsult.replit.app/assets/index-DdC4O8YP.js:40
+    tr https://eitconsult.replit.app/assets/index-DdC4O8YP.js:38
+    ct https://eitconsult.replit.app/assets/index-DdC4O8YP.js:40
+    ct https://eitconsult.replit.app/assets/index-DdC4O8YP.js:40
+    Dt https://eitconsult.replit.app/assets/index-DdC4O8YP.js:40
+    Zm https://eitconsult.replit.app/assets/index-DdC4O8YP.js:38
+    Ym https://eitconsult.replit.app/assets/index-DdC4O8YP.js:38
+    e https://eitconsult.replit.app/assets/index-DdC4O8YP.js:48
+    Pw https://eitconsult.replit.app/assets/index-DdC4O8YP.js:48
+    Ga https://eitconsult.replit.app/assets/index-DdC4O8YP.js:48
+    t https://eitconsult.replit.app/assets/index-DdC4O8YP.js:48
+    onSuccess https://eitconsult.replit.app/assets/index-DdC4O8YP.js:365
+    execute https://eitconsult.replit.app/assets/index-DdC4O8YP.js:48
+    mutate https://eitconsult.replit.app/assets/index-DdC4O8YP.js:48
+    o https://eitconsult.replit.app/assets/index-DdC4O8YP.js:48
+    o https://eitconsult.replit.app/assets/index-DdC4O8YP.js:365
+    hx https://eitconsult.replit.app/assets/index-DdC4O8YP.js:37
+    vx https://eitconsult.replit.app/assets/index-DdC4O8YP.js:37
+    gx https://eitconsult.replit.app/assets/index-DdC4O8YP.js:37
+    Af https://eitconsult.replit.app/assets/index-DdC4O8YP.js:37
+    Mm https://eitconsult.replit.app/assets/index-DdC4O8YP.js:37
+    kl https://eitconsult.replit.app/assets/index-DdC4O8YP.js:37
+    dd https://eitconsult.replit.app/assets/index-DdC4O8YP.js:40
+    sm https://eitconsult.replit.app/assets/index-DdC4O8YP.js:37
+    kl https://eitconsult.replit.app/assets/index-DdC4O8YP.js:37
+    zu https://eitconsult.replit.app/assets/index-DdC4O8YP.js:37
+    _x https://eitconsult.replit.app/assets/index-DdC4O8YP.js:37
+    Om https://eitconsult.replit.app/assets/index-DdC4O8YP.js:37
+    El https://eitconsult.replit.app/assets/index-DdC4O8YP.js:37
+    Eo https://eitconsult.replit.app/assets/index-DdC4O8YP.js:37
+    Eo https://eitconsult.replit.app/assets/index-DdC4O8YP.js:37
+    createRoot https://eitconsult.replit.app/assets/index-DdC4O8YP.js:40
+    <anonymous> https://eitconsult.replit.app/assets/index-DdC4O8YP.js:365
+index-DdC4O8YP.js:40:161
+Uncaught Error: Minified React error #300; visit https://reactjs.org/docs/error-decoder.html?invariant=300 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.
+    rd https://eitconsult.replit.app/assets/index-DdC4O8YP.js:38
+    _c https://eitconsult.replit.app/assets/index-DdC4O8YP.js:40
+    M0 https://eitconsult.replit.app/assets/index-DdC4O8YP.js:40
+    I0 https://eitconsult.replit.app/assets/index-DdC4O8YP.js:40
+    K2 https://eitconsult.replit.app/assets/index-DdC4O8YP.js:40
+    ya https://eitconsult.replit.app/assets/index-DdC4O8YP.js:40
+    Hc https://eitconsult.replit.app/assets/index-DdC4O8YP.js:40
+    lp https://eitconsult.replit.app/assets/index-DdC4O8YP.js:40
+    tr https://eitconsult.replit.app/assets/index-DdC4O8YP.js:38
+    ct https://eitconsult.replit.app/assets/index-DdC4O8YP.js:40
+    ct https://eitconsult.replit.app/assets/index-DdC4O8YP.js:40
+    Dt https://eitconsult.replit.app/assets/index-DdC4O8YP.js:40
+    Zm https://eitconsult.replit.app/assets/index-DdC4O8YP.js:38
+    Ym https://eitconsult.replit.app/assets/index-DdC4O8YP.js:38
+    batchCalls https://eitconsult.replit.app/assets/index-DdC4O8YP.js:48
+    n https://eitconsult.replit.app/assets/index-DdC4O8YP.js:48
+    i https://eitconsult.replit.app/assets/index-DdC4O8YP.js:48
+    i https://eitconsult.replit.app/assets/index-DdC4O8YP.js:48
+    r https://eitconsult.replit.app/assets/index-DdC4O8YP.js:48
+    i https://eitconsult.replit.app/assets/index-DdC4O8YP.js:48
+    setTimeout handler*s https://eitconsult.replit.app/assets/index-DdC4O8YP.js:48
+    i https://eitconsult.replit.app/assets/index-DdC4O8YP.js:48
+    batch https://eitconsult.replit.app/assets/index-DdC4O8YP.js:48
+    sn https://eitconsult.replit.app/assets/index-DdC4O8YP.js:48
+    l https://eitconsult.replit.app/assets/index-DdC4O8YP.js:48
+    h https://eitconsult.replit.app/assets/index-DdC4O8YP.js:48
+    b https://eitconsult.replit.app/assets/index-DdC4O8YP.js:48
+    promise callback*b https://eitconsult.replit.app/assets/index-DdC4O8YP.js:48
+    start https://eitconsult.replit.app/assets/index-DdC4O8YP.js:48
+    fetch https://eitconsult.replit.app/assets/index-DdC4O8YP.js:48
+    no https://eitconsult.replit.app/assets/index-DdC4O8YP.js:48
+    onSubscribe https://eitconsult.replit.app/assets/index-DdC4O8YP.js:48
+    subscribe https://eitconsult.replit.app/assets/index-DdC4O8YP.js:48
+    pS https://eitconsult.replit.app/assets/index-DdC4O8YP.js:48
+    Ym https://eitconsult.replit.app/assets/index-DdC4O8YP.js:38
+    Va https://eitconsult.replit.app/assets/index-DdC4O8YP.js:40
+    es https://eitconsult.replit.app/assets/index-DdC4O8YP.js:40
+    q2 https://eitconsult.replit.app/assets/index-DdC4O8YP.js:40
+    ir https://eitconsult.replit.app/assets/index-DdC4O8YP.js:40
+    lp https://eitconsult.replit.app/assets/index-DdC4O8YP.js:40
+    tr https://eitconsult.replit.app/assets/index-DdC4O8YP.js:38
+    ct https://eitconsult.replit.app/assets/index-DdC4O8YP.js:40
+    ct https://eitconsult.replit.app/assets/index-DdC4O8YP.js:40
+    Dt https://eitconsult.replit.app/assets/index-DdC4O8YP.js:40
+    Zm https://eitconsult.replit.app/assets/index-DdC4O8YP.js:38
+    Ym https://eitconsult.replit.app/assets/index-DdC4O8YP.js:38
+    e https://eitconsult.replit.app/assets/index-DdC4O8YP.js:48
+    Pw https://eitconsult.replit.app/assets/index-DdC4O8YP.js:48
+    Ga https://eitconsult.replit.app/assets/index-DdC4O8YP.js:48
+    t https://eitconsult.replit.app/assets/index-DdC4O8YP.js:48
+    onSuccess https://eitconsult.replit.app/assets/index-DdC4O8YP.js:365
+    execute https://eitconsult.replit.app/assets/index-DdC4O8YP.js:48
+    mutate https://eitconsult.replit.app/assets/index-DdC4O8YP.js:48
+    o https://eitconsult.replit.app/assets/index-DdC4O8YP.js:48
+    o https://eitconsult.replit.app/assets/index-DdC4O8YP.js:365
+    hx https://eitconsult.replit.app/assets/index-DdC4O8YP.js:37
+    vx https://eitconsult.replit.app/assets/index-DdC4O8YP.js:37
+    gx https://eitconsult.replit.app/assets/index-DdC4O8YP.js:37
+    Af https://eitconsult.replit.app/assets/index-DdC4O8YP.js:37
+    Mm https://eitconsult.replit.app/assets/index-DdC4O8YP.js:37
+    kl https://eitconsult.replit.app/assets/index-DdC4O8YP.js:37
+    dd https://eitconsult.replit.app/assets/index-DdC4O8YP.js:40
+    sm https://eitconsult.replit.app/assets/index-DdC4O8YP.js:37
+    kl https://eitconsult.replit.app/assets/index-DdC4O8YP.js:37
+    zu https://eitconsult.replit.app/assets/index-DdC4O8YP.js:37
+    _x https://eitconsult.replit.app/assets/index-DdC4O8YP.js:37
+    Om https://eitconsult.replit.app/assets/index-DdC4O8YP.js:37
+    El https://eitconsult.replit.app/assets/index-DdC4O8YP.js:37
+    Eo https://eitconsult.replit.app/assets/index-DdC4O8YP.js:37
+    Eo https://eitconsult.replit.app/assets/index-DdC4O8YP.js:37
+    createRoot https://eitconsult.replit.app/assets/index-DdC4O8YP.js:40
+    <anonymous> https://eitconsult.replit.app/assets/index-DdC4O8YP.js:365
+index-DdC4O8YP.js:38:17202
+
+​
+
