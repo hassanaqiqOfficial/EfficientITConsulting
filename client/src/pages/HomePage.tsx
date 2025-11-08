@@ -52,10 +52,10 @@ export default function HomePage() {
       title: "IT Consulting",
       description: "Expert consulting services to optimize infrastructure and ensure business continuity",
       features: [
-        "Infrastructure Optimization",
-        "Technology Implementation",
-        "Cyber Security Review",
-        "Business Continuity Planning"
+        "Cyber Security Compliance Audit",
+        "Vulnerability Assessment",
+        "Web/Mobile App Development",
+        "Incident Response"
       ],
       href: "/consulting"
     },
