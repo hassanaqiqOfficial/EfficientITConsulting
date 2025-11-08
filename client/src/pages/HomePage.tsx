@@ -3,6 +3,7 @@ import ServiceCard from "@/components/ServiceCard";
 import StatisticsSection from "@/components/StatisticsSection";
 import TestimonialsSection from "@/components/TestimonialsSection";
 import TrustIndicators from "@/components/TrustIndicators";
+import AdvertisementsSection from "@/components/AdvertisementsSection";
 import { Users, Lightbulb, Globe, GraduationCap } from "lucide-react";
 import heroImage from "@assets/generated_images/Premium_office_IT_collaboration_hero_2692a8f3.png";
 
@@ -86,6 +87,7 @@ export default function HomePage() {
         </div>
       </section>
 
+      <AdvertisementsSection />
       <StatisticsSection />
       <TestimonialsSection />
       <TrustIndicators />

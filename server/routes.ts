@@ -75,6 +75,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
     res.json(updated);
   });
 
+  app.get("/api/public/advertisements", async (req, res) => {
+    const activeAds = await storage.getActiveAdvertisements();
+    res.json(activeAds);
+  });
+
   app.post("/api/advertisements", requireAuth, async (req, res) => {
     try {
       const data = insertAdvertisementSchema.parse(req.body);

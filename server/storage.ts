@@ -28,6 +28,7 @@ export interface IStorage {
   
   createAdvertisement(ad: InsertAdvertisement): Promise<Advertisement>;
   getAdvertisements(): Promise<Advertisement[]>;
+  getActiveAdvertisements(): Promise<Advertisement[]>;
   getAdvertisement(id: string): Promise<Advertisement | undefined>;
   updateAdvertisementStatus(id: string, active: boolean): Promise<Advertisement | undefined>;
   deleteAdvertisement(id: string): Promise<boolean>;
@@ -150,6 +151,12 @@ export class MemStorage implements IStorage {
     return Array.from(this.advertisements.values()).sort(
       (a, b) => b.createdAt.getTime() - a.createdAt.getTime()
     );
+  }
+
+  async getActiveAdvertisements(): Promise<Advertisement[]> {
+    return Array.from(this.advertisements.values())
+      .filter(ad => ad.active)
+      .sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime());
   }
 
   async getAdvertisement(id: string): Promise<Advertisement | undefined> {

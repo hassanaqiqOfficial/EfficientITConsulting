@@ -1,5 +1,7 @@
 import { useState, useEffect } from "react";
 import { useQuery, useMutation } from "@tanstack/react-query";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -8,6 +10,7 @@ import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
 import { Switch } from "@/components/ui/switch";
+import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { 
   BarChart3, 
   Users, 
@@ -20,11 +23,29 @@ import {
 import { useLocation } from "wouter";
 import { useToast } from "@/hooks/use-toast";
 import type { TrainingRegistration, ContactSubmission, Advertisement } from "@shared/schema";
+import { insertAdvertisementSchema } from "@shared/schema";
+import { z } from "zod";
+
+const adFormSchema = insertAdvertisementSchema.extend({
+  imageUrl: z.string().url().optional().or(z.literal("")),
+});
+
+type AdFormValues = z.infer<typeof adFormSchema>;
 
 export default function AdminDashboard() {
   const [, setLocation] = useLocation();
   const [activeTab, setActiveTab] = useState("overview");
   const { toast } = useToast();
+  
+  const adForm = useForm<AdFormValues>({
+    resolver: zodResolver(adFormSchema),
+    defaultValues: {
+      title: "",
+      position: "",
+      imageUrl: "",
+      active: true,
+    },
+  });
 
   const { data: stats, isLoading: statsLoading, error: statsError } = useQuery<{ registrations: number; contacts: number; activeAds: number }>({
     queryKey: ["/api/admin/stats"],
@@ -112,6 +133,7 @@ export default function AdminDashboard() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/advertisements"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/public/advertisements"] });
       queryClient.invalidateQueries({ queryKey: ["/api/admin/stats"] });
       toast({ title: "Advertisement deleted successfully" });
     },
@@ -123,7 +145,28 @@ export default function AdminDashboard() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/advertisements"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/public/advertisements"] });
       queryClient.invalidateQueries({ queryKey: ["/api/admin/stats"] });
+    },
+  });
+
+  const createAdMutation = useMutation({
+    mutationFn: async (data: AdFormValues) => {
+      const payload = {
+        ...data,
+        imageUrl: data.imageUrl || undefined,
+      };
+      await apiRequest("POST", "/api/advertisements", payload);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/advertisements"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/public/advertisements"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/admin/stats"] });
+      adForm.reset();
+      toast({ title: "Advertisement created successfully" });
+    },
+    onError: () => {
+      toast({ title: "Failed to create advertisement", variant: "destructive" });
     },
   });
 
@@ -138,6 +181,10 @@ export default function AdminDashboard() {
 
   const handleLogout = () => {
     logoutMutation.mutate();
+  };
+
+  const onSubmitAd = (data: AdFormValues) => {
+    createAdMutation.mutate(data);
   };
 
   return (
@@ -335,26 +382,102 @@ export default function AdminDashboard() {
           <TabsContent value="ads" className="space-y-4">
             <Card className="overflow-visible">
               <CardHeader>
-                <CardTitle>Upload New Advertisement</CardTitle>
-                <CardDescription>Add banners and promotional content</CardDescription>
+                <CardTitle>Create New Advertisement</CardTitle>
+                <CardDescription>Add promotional content to display on the home page</CardDescription>
               </CardHeader>
-              <CardContent className="space-y-4">
-                <div className="space-y-2">
-                  <Label htmlFor="adTitle">Advertisement Title</Label>
-                  <Input id="adTitle" placeholder="Enter title" data-testid="input-ad-title" />
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="adImage">Upload Image</Label>
-                  <div className="border-2 border-dashed rounded-lg p-8 text-center">
-                    <Upload className="h-8 w-8 mx-auto text-muted-foreground mb-2" />
-                    <p className="text-sm text-muted-foreground">Click to upload or drag and drop</p>
-                    <Input id="adImage" type="file" className="hidden" />
-                  </div>
-                </div>
-                <Button data-testid="button-upload-ad">
-                  <Upload className="h-4 w-4 mr-2" />
-                  Upload Advertisement
-                </Button>
+              <CardContent>
+                <Form {...adForm}>
+                  <form onSubmit={adForm.handleSubmit(onSubmitAd)} className="space-y-4">
+                    <FormField
+                      control={adForm.control}
+                      name="title"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Advertisement Title *</FormLabel>
+                          <FormControl>
+                            <Input 
+                              placeholder="e.g., Senior Full Stack Developer" 
+                              {...field} 
+                              data-testid="input-ad-title"
+                            />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                    
+                    <FormField
+                      control={adForm.control}
+                      name="position"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Position/Category *</FormLabel>
+                          <FormControl>
+                            <Input 
+                              placeholder="e.g., Remote - Full Time" 
+                              {...field} 
+                              data-testid="input-ad-position"
+                            />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                    
+                    <FormField
+                      control={adForm.control}
+                      name="imageUrl"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Image URL (Optional)</FormLabel>
+                          <FormControl>
+                            <Input 
+                              placeholder="https://example.com/image.jpg" 
+                              {...field} 
+                              data-testid="input-ad-image-url"
+                            />
+                          </FormControl>
+                          <FormDescription>
+                            Enter a URL to an image hosted online
+                          </FormDescription>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                    
+                    <FormField
+                      control={adForm.control}
+                      name="active"
+                      render={({ field }) => (
+                        <FormItem className="flex flex-row items-center justify-between rounded-md border p-3">
+                          <div className="space-y-0.5">
+                            <FormLabel>Active Status</FormLabel>
+                            <FormDescription>
+                              Display this advertisement on the home page
+                            </FormDescription>
+                          </div>
+                          <FormControl>
+                            <Switch
+                              checked={field.value}
+                              onCheckedChange={field.onChange}
+                              data-testid="switch-ad-active"
+                            />
+                          </FormControl>
+                        </FormItem>
+                      )}
+                    />
+                    
+                    <Button 
+                      type="submit" 
+                      disabled={createAdMutation.isPending}
+                      data-testid="button-upload-ad"
+                      className="w-full"
+                    >
+                      <Upload className="h-4 w-4 mr-2" />
+                      {createAdMutation.isPending ? "Creating..." : "Create Advertisement"}
+                    </Button>
+                  </form>
+                </Form>
               </CardContent>
             </Card>
 
