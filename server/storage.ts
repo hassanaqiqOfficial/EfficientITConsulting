@@ -96,7 +96,7 @@ export class MemStorage implements IStorage {
 
   private async initializeDefaultAdmin() {
     const adminId = randomUUID();
-    const hashedPassword = await bcrypt.hash("admin123", 10);
+    const hashedPassword = await bcrypt.hash("EfficientIT@2025!Secure", 10);
     this.users.set(adminId, {
       id: adminId,
       username: "admin",

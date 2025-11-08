@@ -132,6 +132,9 @@ Preferred communication style: Simple, everyday language.
 ### Authentication and Authorization
 
 **Admin Authentication**: Username/password authentication with bcrypt hashing (10 rounds). Server-side sessions with 24-hour expiration.
+**Admin Credentials**: 
+  - Username: `admin`
+  - Password: `EfficientIT@2025!Secure`
 **Authorization**: Middleware-based route protection (`requireAuth`) for admin-only access.
 **Security**: Bcrypt for password hashing, httpOnly cookies for session security, secure flag enabled in production.
 
