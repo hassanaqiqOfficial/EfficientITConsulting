@@ -6,7 +6,25 @@ This is a full-stack web application for Efficient IT Consulting, an enterprise 
 
 ## Recent Changes (November 8, 2025)
 
-**Consulting Page Service Expansion** (Latest):
+**Dynamic Content Management System** (Latest):
+- Added full admin panel CMS for IT Trainings and IT Roles with database integration
+- Database schema expanded:
+  - `trainings` table: icon, title, description, duration, level, active status
+  - `it_roles` table: icon, category, title, description, skills array, active status
+- Admin Dashboard now has 5 management tabs:
+  - Overview (statistics dashboard)
+  - Registrations (training registration submissions)
+  - Contacts (contact form submissions)
+  - Advertisements (banner ads management)
+  - **Trainings (create/edit/delete IT training programs)** - NEW
+  - **IT Roles (create/edit/delete IT staffing roles)** - NEW
+- Public-facing pages (Training, IT Roles) now fetch live data from API
+- Icon mapping system: stores icon names as strings, renders as Lucide components
+- Form validation with react-hook-form + zod for all admin forms
+- Mutations properly invalidate both admin and public TanStack Query caches
+- Skills stored as string arrays for IT Roles with comma-separated input UI
+
+**Consulting Page Service Expansion**:
 - Expanded consulting services from 6 to 10 comprehensive offerings
 - Added specific services requested: VAPT, Oracle consultation, web/mobile development, incident response
 - Services now include:
