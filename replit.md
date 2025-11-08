@@ -6,18 +6,38 @@ This is a full-stack web application for Efficient IT Consulting, an enterprise 
 
 ## Recent Changes (November 8, 2025)
 
-**Dynamic Content Management System** (Latest):
-- Added full admin panel CMS for IT Trainings and IT Roles with database integration
+**Success Stories and Blogs CMS** (Latest):
+- Added comprehensive content management system for Success Stories and Blogs with media support
 - Database schema expanded:
-  - `trainings` table: icon, title, description, duration, level, active status
-  - `it_roles` table: icon, category, title, description, skills array, active status
-- Admin Dashboard now has 5 management tabs:
+  - `success_stories` table: title, content, author, mediaType, mediaPath, active, createdAt
+  - `blogs` table: title, content, author, excerpt, mediaType, mediaPath, active, createdAt
+- Admin Dashboard now has 7 management tabs:
   - Overview (statistics dashboard)
   - Registrations (training registration submissions)
   - Contacts (contact form submissions)
   - Advertisements (banner ads management)
-  - **Trainings (create/edit/delete IT training programs)** - NEW
-  - **IT Roles (create/edit/delete IT staffing roles)** - NEW
+  - Trainings (IT training programs management)
+  - IT Roles (IT staffing roles management)
+  - **Success Stories (create/edit/delete client success stories)** - NEW
+  - **Blogs (create/edit/delete blog articles)** - NEW
+- Media upload support for both success stories and blogs:
+  - Supports images (PNG, JPEG, WebP) and videos (MP4, WebM, OGG)
+  - 10MB file size limit for stories/blogs (accommodates video content)
+  - Files stored in `uploads/success-stories/` and `uploads/blogs/`
+  - Automatic cleanup on deletion
+- New public pages:
+  - `/success-stories` - Displays active client success stories with media
+  - `/blogs` - Displays active blog posts with excerpts and media
+- Navigation updated with Success Stories and Blogs links
+- All CRUD operations with proper cache invalidation patterns
+- Form validation and media preview in admin dashboard
+- End-to-end tested with playwright
+
+**Dynamic Content Management System**:
+- Added full admin panel CMS for IT Trainings and IT Roles with database integration
+- Database schema expanded:
+  - `trainings` table: icon, title, description, duration, level, active status
+  - `it_roles` table: icon, category, title, description, skills array, active status
 - Public-facing pages (Training, IT Roles) now fetch live data from API
 - Icon mapping system: stores icon names as strings, renders as Lucide components
 - Form validation with react-hook-form + zod for all admin forms
@@ -93,13 +113,18 @@ Preferred communication style: Simple, everyday language.
 **Session Management**: Express-session with in-memory storage, httpOnly cookies, and environment-based secure flags.
 **API Design**: RESTful API supporting public and admin-only endpoints for training registrations, contact submissions, advertisements, and authentication.
 **Authentication**: Simple session-based authentication with bcrypt for password hashing. `requireAuth` middleware protects admin routes.
-**Data Storage**: Currently uses in-memory storage (`MemStorage`) for users, training registrations, contact submissions, and advertisements. Designed with an abstracted `IStorage` interface for future database integration.
-**Advertisement Image Upload**: Multer middleware handles multipart file uploads for advertisements, including file type/size validation (PNG, JPEG, WebP; max 5MB). Images are stored in `uploads/ads/` with unique UUIDs and served statically. Automatic cleanup of image files on ad deletion.
+**Data Storage**: Currently uses in-memory storage (`MemStorage`) for users, training registrations, contact submissions, advertisements, trainings, IT roles, success stories, and blogs. Designed with an abstracted `IStorage` interface for future database integration.
+**Media Upload**: Multer middleware handles multipart file uploads with distinct pipelines for different content types:
+  - Advertisements: Images only (PNG, JPEG, WebP; max 5MB), stored in `uploads/ads/`
+  - Success Stories: Images and videos (PNG, JPEG, WebP, MP4, WebM, OGG; max 10MB), stored in `uploads/success-stories/`
+  - Blogs: Images and videos (PNG, JPEG, WebP, MP4, WebM, OGG; max 10MB), stored in `uploads/blogs/`
+  - All files use UUID-based filenames and are served statically
+  - Automatic cleanup of media files on deletion
 
 ### Data Storage Solutions
 
 **ORM**: Drizzle ORM configured for PostgreSQL (Neon serverless).
-**Database Schema**: Defines tables for `users` (admin), `training_registrations`, `contact_submissions`, and `advertisements`.
+**Database Schema**: Defines tables for `users` (admin), `training_registrations`, `contact_submissions`, `advertisements`, `trainings`, `it_roles`, `success_stories`, and `blogs`.
 **Migration**: Drizzle Kit for schema migrations.
 **Connection**: Uses Neon serverless PostgreSQL via `DATABASE_URL`.
 **Note**: Database integration is configured but current runtime uses in-memory storage.
@@ -114,8 +139,12 @@ Preferred communication style: Simple, everyday language.
 
 **Contact Form**: Captures user inquiries (name, email, phone, subject, message) via `/api/contact-submissions` and stores them for admin review. Admins can view and update submission status.
 **Training Registration**: Allows users to register for training programs, storing details via `/api/training-registrations` for admin management.
-**Advertisement Management**: Admin panel for creating, updating, and deleting advertisements. Features image upload with real-time preview, active status toggling, and automatic file cleanup. Active ads are displayed on the public home page, served via `/api/public/advertisements`.
-**Admin Dashboard**: Provides overview statistics, management for registrations, contact submissions, and advertisements. Includes loading states and error handling.
+**Advertisement Management**: Admin panel for creating, updating, and deleting advertisements. Features image upload with real-time preview, active status toggling, and automatic file cleanup. Active ads are displayed on the public home page.
+**IT Training Programs CMS**: Admin panel for managing IT training courses with icon selection, duration, level, and active status. Public training page displays active courses with registration links.
+**IT Roles CMS**: Admin panel for managing IT staffing roles with category, skills array, and active status. Public IT roles page displays active positions organized by category.
+**Success Stories CMS**: Admin panel for creating and managing client success stories with optional media (images/videos). Stories include title, content, author, and media support. Public success stories page displays active stories with media preview.
+**Blogs CMS**: Admin panel for creating and managing blog articles with optional media (images/videos). Blogs include title, excerpt, content, author, and media support. Public blogs page displays active posts with excerpts and media preview.
+**Admin Dashboard**: Provides 7 management tabs with overview statistics, registration management, contact submissions, advertisements, trainings, IT roles, success stories, and blogs. All tabs feature loading states, error handling, and proper cache invalidation.
 
 ## External Dependencies
 
