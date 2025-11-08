@@ -6,7 +6,17 @@ This is a full-stack web application for Efficient IT Consulting, an enterprise 
 
 ## Recent Changes (November 8, 2025)
 
-**IT Consulting Service Updates** (Latest):
+**Client Testimonials Enhancement** (Latest):
+- Added testimonial about Cyber Security VAPT (Vulnerability Assessment and Penetration Testing) services
+  - Features Chief Information Security Officer from SecureBank Financial
+  - Highlights vulnerability identification, security audit, penetration testing, and compliance
+- Added testimonial about Software Product Development services
+  - Features CEO from HealthTech Innovations
+  - Emphasizes end-to-end development, mobile/web applications, and scalable solutions
+- Increased total testimonials from 3 to 5 for better variety and credibility
+- Testimonials carousel now showcases expertise in cyber security and development
+
+**IT Consulting Service Updates**:
 - Updated IT Consulting service card features on home page with specific offerings:
   - Cyber Security Compliance Audit
   - Vulnerability Assessment
