@@ -1,40 +1,60 @@
 import HeroSection from "@/components/HeroSection";
 import FeatureSection from "@/components/FeatureSection";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { Server, Shield, Cloud, Database, Settings, LineChart } from "lucide-react";
+import { Server, Shield, Cloud, Database, Settings, LineChart, Code, AlertTriangle, Cog, ShieldCheck } from "lucide-react";
 import consultingImage from "@assets/generated_images/IT_consulting_strategy_meeting_b4a4b169.png";
 
 export default function ConsultingPage() {
   const services = [
     {
-      icon: Server,
-      title: "Infrastructure Optimization",
-      description: "Review and enhance your IT infrastructure for maximum efficiency and reliability"
-    },
-    {
       icon: Shield,
-      title: "Cyber Security",
-      description: "Comprehensive security assessments and implementation of best practices"
+      title: "Cyber Security VAPT Services",
+      description: "Comprehensive Vulnerability Assessment and Penetration Testing to identify security weaknesses, ensure compliance, and strengthen your security posture"
     },
     {
-      icon: Cloud,
-      title: "Cloud Migration",
-      description: "Seamless transition to cloud platforms with minimal disruption"
+      icon: ShieldCheck,
+      title: "Cyber Security Compliance Audit",
+      description: "In-depth security audits and compliance assessments to meet regulatory requirements and industry standards"
+    },
+    {
+      icon: Code,
+      title: "Web & Mobile App Development",
+      description: "End-to-end custom software product development, building robust and scalable mobile and web applications tailored to your business needs"
+    },
+    {
+      icon: AlertTriangle,
+      title: "Incident Response & Management",
+      description: "Rapid response to security incidents with expert guidance to minimize damage, recover systems, and prevent future breaches"
+    },
+    {
+      icon: Cog,
+      title: "Oracle Consultation & Implementation",
+      description: "Expert Oracle database consultation, implementation, optimization, and migration services for enterprise-grade solutions"
     },
     {
       icon: Database,
-      title: "Data Management",
-      description: "Optimize data systems for better performance and accessibility"
+      title: "Data Management & Modernization",
+      description: "Optimize data systems for better performance, accessibility, and insights. Expert guidance in data governance and analytics"
+    },
+    {
+      icon: Server,
+      title: "Infrastructure Optimization",
+      description: "Review and enhance your IT infrastructure for maximum efficiency, reliability, and scalability"
+    },
+    {
+      icon: Cloud,
+      title: "Cloud Migration & Strategy",
+      description: "Seamless transition to cloud platforms (AWS, Azure, GCP) with minimal disruption and optimized architecture"
     },
     {
       icon: Settings,
       title: "Technology Implementation",
-      description: "Expert guidance in adopting new technologies and systems"
+      description: "Expert guidance in adopting new technologies and systems with smooth integration and knowledge transfer"
     },
     {
       icon: LineChart,
-      title: "Business Continuity",
-      description: "Develop strategies to ensure uninterrupted operations"
+      title: "Business Continuity Planning",
+      description: "Develop comprehensive strategies to ensure uninterrupted operations and disaster recovery"
     }
   ];
 
