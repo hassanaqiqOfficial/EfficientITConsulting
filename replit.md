@@ -4,6 +4,28 @@
 
 This is a full-stack web application for Efficient IT Consulting, an enterprise IT services company. The platform provides a marketing website with lead generation capabilities through training registrations and contact forms, and an admin dashboard for managing submissions and advertisements. It aims to present a professional image, consistent with Fortune 500 consulting firms, while efficiently capturing and managing client leads.
 
+## Recent Changes (November 8, 2025)
+
+**IT Consulting Service Updates** (Latest):
+- Updated IT Consulting service card features on home page with specific offerings:
+  - Cyber Security Compliance Audit
+  - Vulnerability Assessment
+  - Web/Mobile App Development
+  - Incident Response
+- Replaced generic features with actionable, specific service descriptions
+- Better alignment with technology expertise showcased on the page
+
+**Technology Expertise Showcase**:
+- Added "Technology Expertise" section to home page featuring industry buzz words
+- Displays 22 expertise area badges including Silicon Valley Talent, Cyber Security, Website Development, Mobile App Development, Oracle Consultation, and more
+- Updated hero subtitle to prominently feature key terms
+- Enhances SEO and showcases comprehensive technology capabilities
+
+**Custom Branding Integration**:
+- Added custom company icon as browser favicon
+- Replaced generic logo with custom "EFFICIENT IT CONSULTING" branding in navigation
+- Fixed routing structure to ensure Navigation appears on all public pages
+
 ## User Preferences
 
 Preferred communication style: Simple, everyday language.
