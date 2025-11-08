@@ -7,12 +7,74 @@ import {
   insertAdvertisementSchema,
   insertUserSchema
 } from "@shared/schema";
+import multer from "multer";
+import path from "path";
+import { randomUUID } from "crypto";
+import fs from "fs";
 
 function requireAuth(req: Request, res: Response, next: NextFunction) {
   if (!req.session.userId) {
     return res.status(401).json({ error: "Unauthorized" });
   }
   next();
+}
+
+const uploadsDir = path.join(process.cwd(), "uploads", "ads");
+if (!fs.existsSync(uploadsDir)) {
+  fs.mkdirSync(uploadsDir, { recursive: true });
+}
+
+const multerStorage = multer.diskStorage({
+  destination: function (req, file, cb) {
+    cb(null, uploadsDir);
+  },
+  filename: function (req, file, cb) {
+    const uniqueId = randomUUID();
+    const ext = path.extname(file.originalname);
+    cb(null, `ad-${uniqueId}${ext}`);
+  }
+});
+
+const upload = multer({
+  storage: multerStorage,
+  limits: {
+    fileSize: 5 * 1024 * 1024
+  },
+  fileFilter: function (req, file, cb) {
+    const allowedTypes = ['image/png', 'image/jpeg', 'image/jpg', 'image/webp'];
+    if (allowedTypes.includes(file.mimetype)) {
+      cb(null, true);
+    } else {
+      cb(new Error('Invalid file type. Only PNG, JPEG, and WebP images are allowed.'));
+    }
+  }
+});
+
+function cleanupUploadedFile(req: Request) {
+  if (req.file) {
+    try {
+      fs.unlinkSync(req.file.path);
+    } catch (cleanupError) {
+      console.error('Failed to cleanup uploaded file:', cleanupError);
+    }
+  }
+}
+
+function handleMulterError(err: any, req: Request, res: Response, next: NextFunction) {
+  if (err instanceof multer.MulterError) {
+    cleanupUploadedFile(req);
+    if (err.code === 'LIMIT_FILE_SIZE') {
+      return res.status(400).json({ error: 'File size must be less than 5MB' });
+    }
+    return res.status(400).json({ error: `File upload error: ${err.message}` });
+  }
+  
+  if (err && err.message && err.message.includes('file type')) {
+    cleanupUploadedFile(req);
+    return res.status(400).json({ error: err.message });
+  }
+  
+  next(err);
 }
 
 export async function registerRoutes(app: Express): Promise<Server> {
@@ -80,12 +142,26 @@ export async function registerRoutes(app: Express): Promise<Server> {
     res.json(activeAds);
   });
 
-  app.post("/api/advertisements", requireAuth, async (req, res) => {
+  app.post("/api/advertisements", requireAuth, upload.single('image'), handleMulterError, async (req, res) => {
     try {
-      const data = insertAdvertisementSchema.parse(req.body);
+      const imagePath = req.file ? `/uploads/ads/${req.file.filename}` : null;
+      
+      const data = insertAdvertisementSchema.parse({
+        title: req.body.title,
+        position: req.body.position,
+        imagePath,
+        active: req.body.active === 'true' || req.body.active === true
+      });
+      
       const ad = await storage.createAdvertisement(data);
       res.json(ad);
     } catch (error) {
+      cleanupUploadedFile(req);
+      
+      if (error instanceof Error && error.message.includes('file type')) {
+        return res.status(400).json({ error: error.message });
+      }
+      
       res.status(400).json({ error: "Invalid advertisement data" });
     }
   });
@@ -117,6 +193,22 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   app.delete("/api/advertisements/:id", requireAuth, async (req, res) => {
+    const ad = await storage.getAdvertisement(req.params.id);
+    if (!ad) {
+      return res.status(404).json({ error: "Advertisement not found" });
+    }
+    
+    if (ad.imagePath) {
+      try {
+        const imagePath = path.join(process.cwd(), ad.imagePath.substring(1));
+        if (fs.existsSync(imagePath)) {
+          fs.unlinkSync(imagePath);
+        }
+      } catch (error) {
+        console.error('Failed to delete image file:', error);
+      }
+    }
+    
     const deleted = await storage.deleteAdvertisement(req.params.id);
     if (!deleted) {
       return res.status(404).json({ error: "Advertisement not found" });

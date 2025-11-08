@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -18,7 +18,9 @@ import {
   Upload,
   Eye,
   Trash2,
-  LogOut
+  LogOut,
+  ImageIcon,
+  X
 } from "lucide-react";
 import { useLocation } from "wouter";
 import { useToast } from "@/hooks/use-toast";
@@ -26,9 +28,7 @@ import type { TrainingRegistration, ContactSubmission, Advertisement } from "@sh
 import { insertAdvertisementSchema } from "@shared/schema";
 import { z } from "zod";
 
-const adFormSchema = insertAdvertisementSchema.extend({
-  imageUrl: z.string().url().optional().or(z.literal("")),
-});
+const adFormSchema = insertAdvertisementSchema.omit({ imagePath: true });
 
 type AdFormValues = z.infer<typeof adFormSchema>;
 
@@ -36,13 +36,15 @@ export default function AdminDashboard() {
   const [, setLocation] = useLocation();
   const [activeTab, setActiveTab] = useState("overview");
   const { toast } = useToast();
+  const [selectedFile, setSelectedFile] = useState<File | null>(null);
+  const [imagePreview, setImagePreview] = useState<string | null>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
   
   const adForm = useForm<AdFormValues>({
     resolver: zodResolver(adFormSchema),
     defaultValues: {
       title: "",
       position: "",
-      imageUrl: "",
       active: true,
     },
   });
@@ -151,22 +153,42 @@ export default function AdminDashboard() {
   });
 
   const createAdMutation = useMutation({
-    mutationFn: async (data: AdFormValues) => {
-      const payload = {
-        ...data,
-        imageUrl: data.imageUrl || undefined,
-      };
-      await apiRequest("POST", "/api/advertisements", payload);
+    mutationFn: async (data: AdFormValues & { file: File | null }) => {
+      const formData = new FormData();
+      formData.append('title', data.title);
+      formData.append('position', data.position);
+      formData.append('active', String(data.active));
+      if (data.file) {
+        formData.append('image', data.file);
+      }
+      
+      const response = await fetch('/api/advertisements', {
+        method: 'POST',
+        body: formData,
+        credentials: 'include',
+      });
+      
+      if (!response.ok) {
+        const error = await response.json();
+        throw new Error(error.error || 'Failed to create advertisement');
+      }
+      
+      return response.json();
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/advertisements"] });
       queryClient.invalidateQueries({ queryKey: ["/api/public/advertisements"] });
       queryClient.invalidateQueries({ queryKey: ["/api/admin/stats"] });
       adForm.reset();
+      setSelectedFile(null);
+      setImagePreview(null);
+      if (fileInputRef.current) {
+        fileInputRef.current.value = '';
+      }
       toast({ title: "Advertisement created successfully" });
     },
-    onError: () => {
-      toast({ title: "Failed to create advertisement", variant: "destructive" });
+    onError: (error: Error) => {
+      toast({ title: error.message || "Failed to create advertisement", variant: "destructive" });
     },
   });
 
@@ -183,8 +205,39 @@ export default function AdminDashboard() {
     logoutMutation.mutate();
   };
 
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      if (!file.type.startsWith('image/')) {
+        toast({ title: "Please select an image file", variant: "destructive" });
+        return;
+      }
+      
+      if (file.size > 5 * 1024 * 1024) {
+        toast({ title: "Image must be less than 5MB", variant: "destructive" });
+        return;
+      }
+      
+      setSelectedFile(file);
+      
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        setImagePreview(reader.result as string);
+      };
+      reader.readAsDataURL(file);
+    }
+  };
+
+  const handleRemoveImage = () => {
+    setSelectedFile(null);
+    setImagePreview(null);
+    if (fileInputRef.current) {
+      fileInputRef.current.value = '';
+    }
+  };
+
   const onSubmitAd = (data: AdFormValues) => {
-    createAdMutation.mutate(data);
+    createAdMutation.mutate({ ...data, file: selectedFile });
   };
 
   return (
@@ -424,26 +477,58 @@ export default function AdminDashboard() {
                       )}
                     />
                     
-                    <FormField
-                      control={adForm.control}
-                      name="imageUrl"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel>Image URL (Optional)</FormLabel>
-                          <FormControl>
-                            <Input 
-                              placeholder="https://example.com/image.jpg" 
-                              {...field} 
-                              data-testid="input-ad-image-url"
+                    <div className="space-y-2">
+                      <Label>Advertisement Image (Optional)</Label>
+                      <div className="flex flex-col gap-3">
+                        <div className="flex items-center gap-3">
+                          <Button
+                            type="button"
+                            variant="outline"
+                            onClick={() => fileInputRef.current?.click()}
+                            data-testid="button-select-image"
+                          >
+                            <ImageIcon className="h-4 w-4 mr-2" />
+                            Select Image
+                          </Button>
+                          <input
+                            ref={fileInputRef}
+                            type="file"
+                            accept="image/png,image/jpeg,image/jpg,image/webp"
+                            onChange={handleFileChange}
+                            className="hidden"
+                            data-testid="input-ad-image"
+                          />
+                          {selectedFile && (
+                            <span className="text-sm text-muted-foreground">
+                              {selectedFile.name}
+                            </span>
+                          )}
+                        </div>
+                        
+                        {imagePreview && (
+                          <div className="relative inline-block">
+                            <img 
+                              src={imagePreview} 
+                              alt="Preview" 
+                              className="h-32 w-auto rounded-md border"
                             />
-                          </FormControl>
-                          <FormDescription>
-                            Enter a URL to an image hosted online
-                          </FormDescription>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
+                            <Button
+                              type="button"
+                              variant="destructive"
+                              size="icon"
+                              className="absolute -top-2 -right-2 h-6 w-6"
+                              onClick={handleRemoveImage}
+                              data-testid="button-remove-image"
+                            >
+                              <X className="h-3 w-3" />
+                            </Button>
+                          </div>
+                        )}
+                      </div>
+                      <p className="text-sm text-muted-foreground">
+                        Upload an image (PNG, JPEG, WebP, max 5MB)
+                      </p>
+                    </div>
                     
                     <FormField
                       control={adForm.control}

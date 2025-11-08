@@ -29,10 +29,10 @@ export default function AdvertisementsSection() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {ads.map((ad) => (
             <Card key={ad.id} className="overflow-visible hover-elevate" data-testid={`card-ad-${ad.id}`}>
-              {ad.imageUrl && (
+              {ad.imagePath && (
                 <div className="w-full h-48 overflow-hidden rounded-t-md">
                   <img 
-                    src={ad.imageUrl} 
+                    src={ad.imagePath} 
                     alt={ad.title} 
                     className="w-full h-full object-cover"
                   />

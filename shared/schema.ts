@@ -36,7 +36,7 @@ export const advertisements = pgTable("advertisements", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   title: text("title").notNull(),
   position: text("position").notNull(),
-  imageUrl: text("image_url"),
+  imagePath: text("image_path"),
   active: boolean("active").notNull().default(true),
   createdAt: timestamp("created_at").notNull().defaultNow(),
 });

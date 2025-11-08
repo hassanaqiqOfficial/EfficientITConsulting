@@ -138,7 +138,7 @@ export class MemStorage implements IStorage {
     const id = randomUUID();
     const record: Advertisement = {
       ...ad,
-      imageUrl: ad.imageUrl ?? null,
+      imagePath: ad.imagePath ?? null,
       active: ad.active ?? true,
       id,
       createdAt: new Date(),
