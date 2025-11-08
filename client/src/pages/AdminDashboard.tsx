@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -28,34 +28,77 @@ export default function AdminDashboard() {
 
   const { data: stats, isLoading: statsLoading, error: statsError } = useQuery<{ registrations: number; contacts: number; activeAds: number }>({
     queryKey: ["/api/admin/stats"],
+    retry: false,
   });
 
   const { data: registrations = [], isLoading: registrationsLoading, error: registrationsError } = useQuery<TrainingRegistration[]>({
     queryKey: ["/api/training-registrations"],
+    retry: false,
   });
 
   const { data: contacts = [], isLoading: contactsLoading, error: contactsError } = useQuery<ContactSubmission[]>({
     queryKey: ["/api/contact-submissions"],
+    retry: false,
   });
 
   const { data: ads = [], isLoading: adsLoading, error: adsError } = useQuery<Advertisement[]>({
     queryKey: ["/api/advertisements"],
+    retry: false,
   });
 
+  // Check for authentication errors (401) and redirect to login
+  useEffect(() => {
+    const isUnauthorized = (err: unknown): boolean => {
+      if (err && typeof err === 'object' && 'status' in err) {
+        return (err as { status: number }).status === 401;
+      }
+      return false;
+    };
+
+    if (isUnauthorized(statsError) || isUnauthorized(registrationsError) || 
+        isUnauthorized(contactsError) || isUnauthorized(adsError)) {
+      setLocation("/admin");
+    }
+  }, [statsError, registrationsError, contactsError, adsError, setLocation]);
+
+  // Handle other errors
   if (statsError || registrationsError || contactsError || adsError) {
     const error = statsError || registrationsError || contactsError || adsError;
+    const isUnauthorized = error && typeof error === 'object' && 'status' in error && 
+                           (error as { status: number }).status === 401;
+    
+    if (isUnauthorized) {
+      return (
+        <div className="min-h-screen flex items-center justify-center bg-muted/30">
+          <Card className="max-w-md w-full mx-4">
+            <CardHeader>
+              <CardTitle>Authentication Required</CardTitle>
+              <CardDescription>
+                Please log in to access the admin dashboard.
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <Button onClick={() => setLocation("/admin")} className="w-full">
+                Go to Login
+              </Button>
+            </CardContent>
+          </Card>
+        </div>
+      );
+    }
+
     return (
       <div className="min-h-screen flex items-center justify-center bg-muted/30">
         <Card className="max-w-md w-full mx-4">
           <CardHeader>
             <CardTitle>Error Loading Dashboard</CardTitle>
             <CardDescription>
-              {error instanceof Error ? error.message : "Failed to load dashboard data. Please try logging in again."}
+              {error instanceof Error ? error.message : "Failed to load dashboard data."}
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <Button onClick={() => setLocation("/admin")} className="w-full">
-              Back to Login
+            <Button onClick={() => window.location.reload()} className="w-full">
+              Retry
             </Button>
           </CardContent>
         </Card>
