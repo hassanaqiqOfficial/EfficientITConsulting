@@ -10,6 +10,26 @@ The application is built as a modern React SPA with an Express backend, designed
 
 Preferred communication style: Simple, everyday language.
 
+## Recent Changes (November 8, 2025)
+
+**Mobile Responsiveness Improvements**:
+- Updated HeroSection with improved responsive padding and text sizing (text-3xl sm:text-4xl md:text-5xl lg:text-6xl)
+- Reduced minimum hero height on mobile (85vh on mobile, 90vh on larger screens)
+- Made CTA buttons full-width on mobile, auto-width on larger screens
+- Improved AdminDashboard header layout for mobile (stacked on small screens, row on larger)
+- Enhanced ContactPage and RegistrationPage with better mobile padding and responsive text sizes
+- Added responsive gaps and grid layouts across dashboard statistics
+
+**Admin Dashboard Enhancements**:
+- Added skeleton loading states for registrations and contacts tabs
+- Implemented error handling with clear error messages and recovery options
+- Improved empty state messaging to clarify that submissions will appear when received
+- Loading states use pulse animations and prevent confusion between loading vs. empty states
+
+**UI Updates**:
+- Removed admin login link from footer as requested (not visible to public visitors)
+- Maintained enterprise aesthetic across all responsive breakpoints
+
 ## System Architecture
 
 ### Frontend Architecture
