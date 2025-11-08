@@ -5,9 +5,35 @@ import TestimonialsSection from "@/components/TestimonialsSection";
 import TrustIndicators from "@/components/TrustIndicators";
 import AdvertisementsSection from "@/components/AdvertisementsSection";
 import { Users, Lightbulb, Globe, GraduationCap } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
 import heroImage from "@assets/generated_images/Premium_office_IT_collaboration_hero_2692a8f3.png";
 
 export default function HomePage() {
+  const expertiseAreas = [
+    "Silicon Valley Talent",
+    "Cyber Security",
+    "Website Development",
+    "Mobile App Development",
+    "Oracle Consultation",
+    "Cloud Computing",
+    "AI & Machine Learning",
+    "Data Analytics",
+    "DevOps & CI/CD",
+    "Blockchain",
+    "IoT Solutions",
+    "Enterprise Software",
+    "Digital Transformation",
+    "SAP Consultation",
+    "Salesforce",
+    "AWS & Azure",
+    "React & Node.js",
+    "Python & Java",
+    "Database Management",
+    "UI/UX Design",
+    "Agile & Scrum",
+    "Quality Assurance"
+  ];
+
   const services = [
     {
       icon: Users,
@@ -63,12 +89,36 @@ export default function HomePage() {
     <div>
       <HeroSection
         title="Enterprise IT Solutions That Drive Success"
-        subtitle="Premier staffing, consulting, and training services for Fortune 500 companies worldwide. 20+ years of excellence in delivering technology talent and expertise."
+        subtitle="Silicon Valley talent meets global expertise. Specializing in cyber security, cloud computing, mobile app development, and cutting-edge technology solutions for Fortune 500 companies worldwide."
         primaryCta={{ text: "Get Started", href: "/contact" }}
         secondaryCta={{ text: "View Services", href: "/staffing" }}
         backgroundImage={heroImage}
         showTrustIndicators={true}
       />
+
+      <section className="py-12 lg:py-16 bg-muted/30" data-testid="section-expertise">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-8">
+            <h2 className="text-2xl sm:text-3xl font-bold mb-3">Technology Expertise</h2>
+            <p className="text-base text-muted-foreground max-w-2xl mx-auto">
+              Comprehensive capabilities across all major platforms and technologies
+            </p>
+          </div>
+          
+          <div className="flex flex-wrap justify-center gap-2 sm:gap-3" data-testid="container-expertise-badges">
+            {expertiseAreas.map((area, index) => (
+              <Badge 
+                key={index} 
+                variant="secondary" 
+                className="text-xs sm:text-sm px-3 sm:px-4 py-1.5 sm:py-2"
+                data-testid={`badge-expertise-${index}`}
+              >
+                {area}
+              </Badge>
+            ))}
+          </div>
+        </div>
+      </section>
 
       <section className="py-16 lg:py-24 bg-background">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
