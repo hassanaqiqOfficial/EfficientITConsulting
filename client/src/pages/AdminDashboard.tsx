@@ -26,21 +26,42 @@ export default function AdminDashboard() {
   const [activeTab, setActiveTab] = useState("overview");
   const { toast } = useToast();
 
-  const { data: stats } = useQuery<{ registrations: number; contacts: number; activeAds: number }>({
+  const { data: stats, isLoading: statsLoading, error: statsError } = useQuery<{ registrations: number; contacts: number; activeAds: number }>({
     queryKey: ["/api/admin/stats"],
   });
 
-  const { data: registrations = [] } = useQuery<TrainingRegistration[]>({
+  const { data: registrations = [], isLoading: registrationsLoading, error: registrationsError } = useQuery<TrainingRegistration[]>({
     queryKey: ["/api/training-registrations"],
   });
 
-  const { data: contacts = [] } = useQuery<ContactSubmission[]>({
+  const { data: contacts = [], isLoading: contactsLoading, error: contactsError } = useQuery<ContactSubmission[]>({
     queryKey: ["/api/contact-submissions"],
   });
 
-  const { data: ads = [] } = useQuery<Advertisement[]>({
+  const { data: ads = [], isLoading: adsLoading, error: adsError } = useQuery<Advertisement[]>({
     queryKey: ["/api/advertisements"],
   });
+
+  if (statsError || registrationsError || contactsError || adsError) {
+    const error = statsError || registrationsError || contactsError || adsError;
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-muted/30">
+        <Card className="max-w-md w-full mx-4">
+          <CardHeader>
+            <CardTitle>Error Loading Dashboard</CardTitle>
+            <CardDescription>
+              {error instanceof Error ? error.message : "Failed to load dashboard data. Please try logging in again."}
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <Button onClick={() => setLocation("/admin")} className="w-full">
+              Back to Login
+            </Button>
+          </CardContent>
+        </Card>
+      </div>
+    );
+  }
 
   const deleteAdMutation = useMutation({
     mutationFn: async (id: string) => {
@@ -79,13 +100,13 @@ export default function AdminDashboard() {
   return (
     <div className="min-h-screen bg-muted/30">
       <div className="border-b bg-background">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-          <div className="flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 sm:py-4">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
             <div>
-              <h1 className="text-2xl font-bold">Admin Dashboard</h1>
-              <p className="text-sm text-muted-foreground">Manage your IT consulting platform</p>
+              <h1 className="text-xl sm:text-2xl font-bold">Admin Dashboard</h1>
+              <p className="text-xs sm:text-sm text-muted-foreground">Manage your IT consulting platform</p>
             </div>
-            <Button variant="outline" onClick={handleLogout} data-testid="button-logout">
+            <Button variant="outline" onClick={handleLogout} size="sm" data-testid="button-logout">
               <LogOut className="h-4 w-4 mr-2" />
               Logout
             </Button>
@@ -93,8 +114,8 @@ export default function AdminDashboard() {
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6 mb-6 sm:mb-8">
           <Card className="overflow-visible">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
               <CardTitle className="text-sm font-medium">Training Registrations</CardTitle>

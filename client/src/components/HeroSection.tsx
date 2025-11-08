@@ -20,32 +20,32 @@ export default function HeroSection({
   showTrustIndicators = false,
 }: HeroSectionProps) {
   return (
-    <div className="relative min-h-[90vh] flex items-center justify-center overflow-hidden">
+    <div className="relative min-h-[85vh] sm:min-h-[90vh] flex items-center justify-center overflow-hidden">
       <div
         className="absolute inset-0 bg-cover bg-center"
         style={{ backgroundImage: `url(${backgroundImage})` }}
       />
       <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/60 to-black/70" />
       
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 text-center">
         <h1 
-          className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6 tracking-tight"
+          className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-4 sm:mb-6 tracking-tight leading-tight"
           style={{ letterSpacing: '-0.02em' }}
           data-testid="text-hero-title"
         >
           {title}
         </h1>
-        <p className="text-lg sm:text-xl text-white/90 mb-8 max-w-3xl mx-auto" data-testid="text-hero-subtitle">
+        <p className="text-base sm:text-lg md:text-xl text-white/90 mb-6 sm:mb-8 max-w-3xl mx-auto px-2" data-testid="text-hero-subtitle">
           {subtitle}
         </p>
         
         {(primaryCta || secondaryCta) && (
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 px-4">
             {primaryCta && (
               <Link href={primaryCta.href}>
                 <Button 
                   size="lg" 
-                  className="min-w-[200px] text-base"
+                  className="w-full sm:w-auto min-w-[200px] text-base"
                   data-testid="button-hero-primary"
                 >
                   {primaryCta.text}
@@ -58,7 +58,7 @@ export default function HeroSection({
                 <Button 
                   size="lg" 
                   variant="outline"
-                  className="min-w-[200px] text-base bg-white/10 backdrop-blur-sm border-white/30 text-white hover:bg-white/20"
+                  className="w-full sm:w-auto min-w-[200px] text-base bg-white/10 backdrop-blur-sm border-white/30 text-white hover:bg-white/20"
                   data-testid="button-hero-secondary"
                 >
                   {secondaryCta.text}
@@ -69,20 +69,20 @@ export default function HeroSection({
         )}
 
         {showTrustIndicators && (
-          <div className="mt-16 grid grid-cols-1 sm:grid-cols-3 gap-8 max-w-4xl mx-auto">
+          <div className="mt-12 sm:mt-16 grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8 max-w-4xl mx-auto px-4">
             <div className="flex flex-col items-center space-y-2">
-              <Award className="h-12 w-12 text-primary" />
-              <p className="text-3xl font-bold text-white" data-testid="text-years-experience">20+ Years</p>
+              <Award className="h-10 w-10 sm:h-12 sm:w-12 text-primary" />
+              <p className="text-2xl sm:text-3xl font-bold text-white" data-testid="text-years-experience">20+ Years</p>
               <p className="text-sm text-white/80">Industry Experience</p>
             </div>
             <div className="flex flex-col items-center space-y-2">
-              <Users className="h-12 w-12 text-primary" />
-              <p className="text-3xl font-bold text-white" data-testid="text-placements">500+</p>
+              <Users className="h-10 w-10 sm:h-12 sm:w-12 text-primary" />
+              <p className="text-2xl sm:text-3xl font-bold text-white" data-testid="text-placements">500+</p>
               <p className="text-sm text-white/80">Successful Placements</p>
             </div>
             <div className="flex flex-col items-center space-y-2">
-              <Briefcase className="h-12 w-12 text-primary" />
-              <p className="text-3xl font-bold text-white" data-testid="text-clients">Fortune 500</p>
+              <Briefcase className="h-10 w-10 sm:h-12 sm:w-12 text-primary" />
+              <p className="text-2xl sm:text-3xl font-bold text-white" data-testid="text-clients">Fortune 500</p>
               <p className="text-sm text-white/80">Clients Served</p>
             </div>
           </div>

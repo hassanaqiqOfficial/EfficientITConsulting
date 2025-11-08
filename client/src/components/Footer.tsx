@@ -57,11 +57,6 @@ export default function Footer() {
                   Contact Us
                 </Link>
               </li>
-              <li>
-                <Link href="/admin" className="text-muted-foreground hover:text-foreground transition-colors" data-testid="link-footer-admin">
-                  Admin Login
-                </Link>
-              </li>
             </ul>
           </div>
 

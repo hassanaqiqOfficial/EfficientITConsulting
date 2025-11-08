@@ -109,11 +109,11 @@ export default function RegistrationPage() {
   }
 
   return (
-    <div className="min-h-screen bg-muted/30 py-12 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-muted/30 py-8 sm:py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-3xl mx-auto">
-        <div className="text-center mb-8">
-          <h1 className="text-3xl sm:text-4xl font-bold mb-3">Training Registration</h1>
-          <p className="text-lg text-muted-foreground">
+        <div className="text-center mb-6 sm:mb-8">
+          <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-3">Training Registration</h1>
+          <p className="text-base sm:text-lg text-muted-foreground px-4">
             Join our subsidized IT training program - Pay what you can afford
           </p>
         </div>
