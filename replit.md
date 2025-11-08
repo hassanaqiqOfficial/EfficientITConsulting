@@ -96,3 +96,51 @@ Preferred communication style: Simple, everyday language.
 **Form Validation**: Zod schemas for runtime type validation, integrated with React Hook Form via `@hookform/resolvers`.
 
 **Asset Management**: Static images stored in `attached_assets/generated_images/` directory, imported via Vite's asset handling.
+
+## Feature Documentation
+
+### Contact Form Data Flow
+
+The contact form on `/contact` page captures customer inquiries and stores them in the admin panel for management:
+
+1. **User Submission**: When users fill out the contact form at `/contact`, they provide:
+   - Full name
+   - Email address
+   - Phone number (optional)
+   - Subject
+   - Message
+
+2. **Data Storage**: Form submissions are stored in the backend via the `/api/contact-submissions` POST endpoint and saved in memory storage (can be migrated to database).
+
+3. **Admin Access**: Submissions are accessible in the Admin Dashboard at `/admin/dashboard` under the "Contact Submissions" tab. Admins can:
+   - View all contact submissions
+   - See submission details (name, email, phone, subject, message)
+   - Track status (new/in-progress/resolved)
+   - Update status as they process inquiries
+
+4. **Email Notifications**: Currently, submissions do NOT automatically send emails to admin@eitconsult.com. This feature can be added using an email service integration (e.g., SendGrid, Mailgun, or SMTP) if needed.
+
+**Note**: To add email notifications, you would need to:
+- Install an email service package
+- Configure SMTP credentials or API keys
+- Add email sending logic in the contact submission endpoint
+- Send notification emails to admin@eitconsult.com when forms are submitted
+
+### Training Registration Data Flow
+
+Training registrations work similarly to contact forms:
+- Users register at `/registration`
+- Data is stored via `/api/training-registrations` POST endpoint
+- Admins view and manage registrations in the Admin Dashboard
+
+### Admin Dashboard
+
+Default admin credentials (should be changed in production):
+- Username: `admin`
+- Password: `admin123`
+
+The dashboard provides:
+- Overview statistics (total registrations, pending contacts, active ads)
+- Training registrations management
+- Contact submissions management and status tracking
+- Advertisement creation and management

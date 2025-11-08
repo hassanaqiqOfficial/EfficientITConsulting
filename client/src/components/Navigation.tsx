@@ -55,7 +55,7 @@ export default function Navigation() {
                 <Button
                   variant={location === link.href ? "secondary" : "ghost"}
                   size="sm"
-                  className={`text-sm ${!isScrolled ? 'text-foreground' : ''}`}
+                  className={`text-sm ${!isScrolled ? 'text-white dark:text-white [text-shadow:_0_1px_3px_rgb(0_0_0_/_40%)]' : ''}`}
                   data-testid={`link-${link.label.toLowerCase().replace(/\s+/g, '-')}`}
                 >
                   {link.label}
@@ -69,7 +69,7 @@ export default function Navigation() {
               variant="ghost"
               size="icon"
               onClick={toggleTheme}
-              className={!isScrolled ? 'text-foreground' : ''}
+              className={!isScrolled ? 'text-white dark:text-white [text-shadow:_0_1px_3px_rgb(0_0_0_/_40%)]' : ''}
               data-testid="button-theme-toggle"
             >
               {theme === "light" ? <Moon className="h-5 w-5" /> : <Sun className="h-5 w-5" />}
@@ -78,7 +78,7 @@ export default function Navigation() {
               <Button 
                 variant="outline" 
                 size="sm" 
-                className={!isScrolled ? 'text-foreground border-foreground/20' : ''}
+                className={!isScrolled ? 'text-white dark:text-white border-white/30 [text-shadow:_0_1px_3px_rgb(0_0_0_/_40%)] backdrop-blur-sm bg-white/10' : ''}
                 data-testid="button-contact"
               >
                 Contact Us
@@ -87,6 +87,7 @@ export default function Navigation() {
             <Link href="/registration">
               <Button 
                 size="sm"
+                className={!isScrolled ? 'backdrop-blur-sm' : ''}
                 data-testid="button-register"
               >
                 Register for Training
