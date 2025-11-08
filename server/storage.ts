@@ -99,7 +99,7 @@ export class MemStorage implements IStorage {
     const hashedPassword = await bcrypt.hash("EfficientIT@2025!Secure", 10);
     this.users.set(adminId, {
       id: adminId,
-      username: "admin",
+      username: "rana",
       password: hashedPassword,
     });
   }
