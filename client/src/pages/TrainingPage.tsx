@@ -2,69 +2,34 @@ import HeroSection from "@/components/HeroSection";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Shield, Brain, Briefcase, Cloud, Scale, Database, Network, Code } from "lucide-react";
+import { Shield, Brain, Briefcase, Cloud, Scale, Database, Network, Code, Server, Settings, LineChart, AlertTriangle, Cog, BarChart3, HeadphonesIcon } from "lucide-react";
 import { Link } from "wouter";
 import trainingImage from "@assets/generated_images/Professional_IT_training_session_557f7c75.png";
+import { useQuery } from "@tanstack/react-query";
+import type { Training } from "@shared/schema";
+
+const iconMap: Record<string, React.ComponentType<any>> = {
+  Shield,
+  Brain,
+  Briefcase,
+  Cloud,
+  Scale,
+  Database,
+  Network,
+  Code,
+  Server,
+  Settings,
+  LineChart,
+  AlertTriangle,
+  Cog,
+  BarChart3,
+  HeadphonesIcon
+};
 
 export default function TrainingPage() {
-  const courses = [
-    {
-      icon: Shield,
-      title: "Cyber Security & Risk Management",
-      description: "Learn to protect systems and data from cyber threats",
-      duration: "12 weeks",
-      level: "Intermediate"
-    },
-    {
-      icon: Brain,
-      title: "Artificial Intelligence",
-      description: "Master AI/ML concepts and practical applications",
-      duration: "16 weeks",
-      level: "Advanced"
-    },
-    {
-      icon: Briefcase,
-      title: "Project Management",
-      description: "Agile, Scrum, and traditional PM methodologies",
-      duration: "8 weeks",
-      level: "Beginner"
-    },
-    {
-      icon: Cloud,
-      title: "E-Commerce & Cloud Computing",
-      description: "Build and deploy scalable cloud solutions",
-      duration: "12 weeks",
-      level: "Intermediate"
-    },
-    {
-      icon: Scale,
-      title: "IT Governance & Compliance",
-      description: "Ensure regulatory compliance and IT governance",
-      duration: "10 weeks",
-      level: "Intermediate"
-    },
-    {
-      icon: Database,
-      title: "Database Administration",
-      description: "Oracle, SQL Server, and modern database management",
-      duration: "14 weeks",
-      level: "Intermediate"
-    },
-    {
-      icon: Network,
-      title: "Network & Systems Administration",
-      description: "Manage enterprise networks and systems",
-      duration: "12 weeks",
-      level: "Intermediate"
-    },
-    {
-      icon: Code,
-      title: "Software Development",
-      description: "Java, .NET, SQL, and modern development practices",
-      duration: "16 weeks",
-      level: "All Levels"
-    }
-  ];
+  const { data: trainings = [], isLoading } = useQuery<Training[]>({
+    queryKey: ['/api/trainings'],
+  });
 
   return (
     <div>
@@ -123,30 +88,49 @@ export default function TrainingPage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {courses.map((course, index) => (
-              <Card key={index} className="overflow-visible hover:shadow-lg transition-all">
-                <CardHeader>
-                  <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-3">
-                    <course.icon className="h-6 w-6 text-primary" />
-                  </div>
-                  <div className="flex items-start justify-between gap-2 mb-2">
-                    <CardTitle className="text-xl flex-1">{course.title}</CardTitle>
-                  </div>
-                  <CardDescription className="text-base">{course.description}</CardDescription>
-                </CardHeader>
-                <CardContent className="space-y-3">
-                  <div className="flex gap-2">
-                    <Badge variant="secondary">{course.duration}</Badge>
-                    <Badge variant="outline">{course.level}</Badge>
-                  </div>
-                  <Link href="/registration">
-                    <Button className="w-full" variant="outline" data-testid={`button-register-${course.title.toLowerCase().replace(/\s+/g, '-')}`}>
-                      Register for Course
-                    </Button>
-                  </Link>
-                </CardContent>
-              </Card>
-            ))}
+            {isLoading ? (
+              [...Array(6)].map((_, i) => (
+                <Card key={i} className="overflow-visible">
+                  <CardHeader>
+                    <div className="w-12 h-12 rounded-lg bg-muted animate-pulse mb-3" />
+                    <div className="h-6 bg-muted rounded animate-pulse mb-2" />
+                    <div className="h-4 bg-muted rounded animate-pulse" />
+                  </CardHeader>
+                  <CardContent>
+                    <div className="h-4 bg-muted rounded animate-pulse mb-2" />
+                    <div className="h-4 bg-muted rounded animate-pulse w-2/3" />
+                  </CardContent>
+                </Card>
+              ))
+            ) : (
+              trainings.map((course) => {
+                const Icon = iconMap[course.icon] || Code;
+                return (
+                  <Card key={course.id} className="overflow-visible hover:shadow-lg transition-all">
+                    <CardHeader>
+                      <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-3">
+                        <Icon className="h-6 w-6 text-primary" />
+                      </div>
+                      <div className="flex items-start justify-between gap-2 mb-2">
+                        <CardTitle className="text-xl flex-1">{course.title}</CardTitle>
+                      </div>
+                      <CardDescription className="text-base">{course.description}</CardDescription>
+                    </CardHeader>
+                    <CardContent className="space-y-3">
+                      <div className="flex gap-2">
+                        <Badge variant="secondary">{course.duration}</Badge>
+                        <Badge variant="outline">{course.level}</Badge>
+                      </div>
+                      <Link href="/registration">
+                        <Button className="w-full" variant="outline" data-testid={`button-register-${course.title.toLowerCase().replace(/\s+/g, '-')}`}>
+                          Register for Course
+                        </Button>
+                      </Link>
+                    </CardContent>
+                  </Card>
+                );
+              })
+            )}
           </div>
         </div>
       </section>

@@ -5,7 +5,9 @@ import {
   insertTrainingRegistrationSchema,
   insertContactSubmissionSchema,
   insertAdvertisementSchema,
-  insertUserSchema
+  insertUserSchema,
+  insertTrainingSchema,
+  insertItRoleSchema
 } from "@shared/schema";
 import multer from "multer";
 import path from "path";
@@ -212,6 +214,88 @@ export async function registerRoutes(app: Express): Promise<Server> {
     const deleted = await storage.deleteAdvertisement(req.params.id);
     if (!deleted) {
       return res.status(404).json({ error: "Advertisement not found" });
+    }
+    res.json({ success: true });
+  });
+
+  app.post("/api/trainings", requireAuth, async (req, res) => {
+    try {
+      const data = insertTrainingSchema.parse(req.body);
+      const training = await storage.createTraining(data);
+      res.json(training);
+    } catch (error) {
+      res.status(400).json({ error: "Invalid training data" });
+    }
+  });
+
+  app.get("/api/trainings", async (req, res) => {
+    const trainings = await storage.getActiveTrainings();
+    res.json(trainings);
+  });
+
+  app.get("/api/admin/trainings", requireAuth, async (req, res) => {
+    const trainings = await storage.getTrainings();
+    res.json(trainings);
+  });
+
+  app.patch("/api/trainings/:id", requireAuth, async (req, res) => {
+    try {
+      const data = insertTrainingSchema.partial().parse(req.body);
+      const updated = await storage.updateTraining(req.params.id, data);
+      if (!updated) {
+        return res.status(404).json({ error: "Training not found" });
+      }
+      res.json(updated);
+    } catch (error) {
+      res.status(400).json({ error: "Invalid training data" });
+    }
+  });
+
+  app.delete("/api/trainings/:id", requireAuth, async (req, res) => {
+    const deleted = await storage.deleteTraining(req.params.id);
+    if (!deleted) {
+      return res.status(404).json({ error: "Training not found" });
+    }
+    res.json({ success: true });
+  });
+
+  app.post("/api/it-roles", requireAuth, async (req, res) => {
+    try {
+      const data = insertItRoleSchema.parse(req.body);
+      const role = await storage.createItRole(data);
+      res.json(role);
+    } catch (error) {
+      res.status(400).json({ error: "Invalid IT role data" });
+    }
+  });
+
+  app.get("/api/it-roles", async (req, res) => {
+    const roles = await storage.getActiveItRoles();
+    res.json(roles);
+  });
+
+  app.get("/api/admin/it-roles", requireAuth, async (req, res) => {
+    const roles = await storage.getItRoles();
+    res.json(roles);
+  });
+
+  app.patch("/api/it-roles/:id", requireAuth, async (req, res) => {
+    try {
+      const data = insertItRoleSchema.partial().parse(req.body);
+      const updated = await storage.updateItRole(req.params.id, data);
+      if (!updated) {
+        return res.status(404).json({ error: "IT role not found" });
+      }
+      res.json(updated);
+    } catch (error) {
+      res.status(400).json({ error: "Invalid IT role data" });
+    }
+  });
+
+  app.delete("/api/it-roles/:id", requireAuth, async (req, res) => {
+    const deleted = await storage.deleteItRole(req.params.id);
+    if (!deleted) {
+      return res.status(404).json({ error: "IT role not found" });
     }
     res.json({ success: true });
   });

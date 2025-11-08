@@ -6,7 +6,11 @@ import {
   type ContactSubmission,
   type InsertContactSubmission,
   type Advertisement,
-  type InsertAdvertisement
+  type InsertAdvertisement,
+  type Training,
+  type InsertTraining,
+  type ItRole,
+  type InsertItRole
 } from "@shared/schema";
 import { randomUUID } from "crypto";
 import bcrypt from "bcrypt";
@@ -32,6 +36,20 @@ export interface IStorage {
   getAdvertisement(id: string): Promise<Advertisement | undefined>;
   updateAdvertisementStatus(id: string, active: boolean): Promise<Advertisement | undefined>;
   deleteAdvertisement(id: string): Promise<boolean>;
+  
+  createTraining(training: InsertTraining): Promise<Training>;
+  getTrainings(): Promise<Training[]>;
+  getActiveTrainings(): Promise<Training[]>;
+  getTraining(id: string): Promise<Training | undefined>;
+  updateTraining(id: string, training: Partial<InsertTraining>): Promise<Training | undefined>;
+  deleteTraining(id: string): Promise<boolean>;
+  
+  createItRole(role: InsertItRole): Promise<ItRole>;
+  getItRoles(): Promise<ItRole[]>;
+  getActiveItRoles(): Promise<ItRole[]>;
+  getItRole(id: string): Promise<ItRole | undefined>;
+  updateItRole(id: string, role: Partial<InsertItRole>): Promise<ItRole | undefined>;
+  deleteItRole(id: string): Promise<boolean>;
 }
 
 export class MemStorage implements IStorage {
@@ -39,14 +57,19 @@ export class MemStorage implements IStorage {
   private trainingRegistrations: Map<string, TrainingRegistration>;
   private contactSubmissions: Map<string, ContactSubmission>;
   private advertisements: Map<string, Advertisement>;
+  private trainings: Map<string, Training>;
+  private itRoles: Map<string, ItRole>;
 
   constructor() {
     this.users = new Map();
     this.trainingRegistrations = new Map();
     this.contactSubmissions = new Map();
     this.advertisements = new Map();
+    this.trainings = new Map();
+    this.itRoles = new Map();
     
     this.initializeDefaultAdmin();
+    this.initializeSeedData();
   }
 
   private async initializeDefaultAdmin() {
@@ -174,6 +197,290 @@ export class MemStorage implements IStorage {
 
   async deleteAdvertisement(id: string): Promise<boolean> {
     return this.advertisements.delete(id);
+  }
+
+  async createTraining(training: InsertTraining): Promise<Training> {
+    const id = randomUUID();
+    const record: Training = {
+      ...training,
+      active: training.active ?? true,
+      id,
+      createdAt: new Date(),
+    };
+    this.trainings.set(id, record);
+    return record;
+  }
+
+  async getTrainings(): Promise<Training[]> {
+    return Array.from(this.trainings.values()).sort(
+      (a, b) => b.createdAt.getTime() - a.createdAt.getTime()
+    );
+  }
+
+  async getActiveTrainings(): Promise<Training[]> {
+    return Array.from(this.trainings.values())
+      .filter(training => training.active)
+      .sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime());
+  }
+
+  async getTraining(id: string): Promise<Training | undefined> {
+    return this.trainings.get(id);
+  }
+
+  async updateTraining(id: string, updates: Partial<InsertTraining>): Promise<Training | undefined> {
+    const training = this.trainings.get(id);
+    if (!training) return undefined;
+    
+    const updated = { ...training, ...updates };
+    this.trainings.set(id, updated);
+    return updated;
+  }
+
+  async deleteTraining(id: string): Promise<boolean> {
+    return this.trainings.delete(id);
+  }
+
+  async createItRole(role: InsertItRole): Promise<ItRole> {
+    const id = randomUUID();
+    const record: ItRole = {
+      ...role,
+      active: role.active ?? true,
+      id,
+      createdAt: new Date(),
+    };
+    this.itRoles.set(id, record);
+    return record;
+  }
+
+  async getItRoles(): Promise<ItRole[]> {
+    return Array.from(this.itRoles.values()).sort(
+      (a, b) => b.createdAt.getTime() - a.createdAt.getTime()
+    );
+  }
+
+  async getActiveItRoles(): Promise<ItRole[]> {
+    return Array.from(this.itRoles.values())
+      .filter(role => role.active)
+      .sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime());
+  }
+
+  async getItRole(id: string): Promise<ItRole | undefined> {
+    return this.itRoles.get(id);
+  }
+
+  async updateItRole(id: string, updates: Partial<InsertItRole>): Promise<ItRole | undefined> {
+    const role = this.itRoles.get(id);
+    if (!role) return undefined;
+    
+    const updated = { ...role, ...updates };
+    this.itRoles.set(id, updated);
+    return updated;
+  }
+
+  async deleteItRole(id: string): Promise<boolean> {
+    return this.itRoles.delete(id);
+  }
+
+  private async initializeSeedData() {
+    const trainingsData: InsertTraining[] = [
+      {
+        icon: "Shield",
+        title: "Cyber Security & Risk Management",
+        description: "Learn to protect systems and data from cyber threats",
+        duration: "12 weeks",
+        level: "Intermediate",
+        active: true
+      },
+      {
+        icon: "Brain",
+        title: "Artificial Intelligence",
+        description: "Master AI/ML concepts and practical applications",
+        duration: "16 weeks",
+        level: "Advanced",
+        active: true
+      },
+      {
+        icon: "Briefcase",
+        title: "Project Management",
+        description: "Agile, Scrum, and traditional PM methodologies",
+        duration: "8 weeks",
+        level: "Beginner",
+        active: true
+      },
+      {
+        icon: "Cloud",
+        title: "E-Commerce & Cloud Computing",
+        description: "Build and deploy scalable cloud solutions",
+        duration: "12 weeks",
+        level: "Intermediate",
+        active: true
+      },
+      {
+        icon: "Scale",
+        title: "IT Governance & Compliance",
+        description: "Ensure regulatory compliance and IT governance",
+        duration: "10 weeks",
+        level: "Intermediate",
+        active: true
+      },
+      {
+        icon: "Database",
+        title: "Database Administration",
+        description: "Oracle, SQL Server, and modern database management",
+        duration: "14 weeks",
+        level: "Intermediate",
+        active: true
+      },
+      {
+        icon: "Network",
+        title: "Network & Systems Administration",
+        description: "Manage enterprise networks and systems",
+        duration: "12 weeks",
+        level: "Intermediate",
+        active: true
+      },
+      {
+        icon: "Code",
+        title: "Software Development",
+        description: "Java, .NET, SQL, and modern development practices",
+        duration: "16 weeks",
+        level: "All Levels",
+        active: true
+      }
+    ];
+
+    const rolesData: InsertItRole[] = [
+      {
+        icon: "Shield",
+        category: "Security",
+        title: "Cyber Security Analyst",
+        description: "Protect systems and networks from security breaches",
+        skills: ["SIEM", "Penetration Testing", "Risk Assessment"],
+        active: true
+      },
+      {
+        icon: "Cloud",
+        category: "Cloud",
+        title: "Cloud Architect",
+        description: "Design and implement cloud infrastructure solutions",
+        skills: ["AWS", "Azure", "GCP"],
+        active: true
+      },
+      {
+        icon: "Database",
+        category: "Database",
+        title: "Database Administrator",
+        description: "Manage and optimize database systems",
+        skills: ["Oracle", "SQL Server", "PostgreSQL"],
+        active: true
+      },
+      {
+        icon: "Code",
+        category: "Development",
+        title: "Full Stack Developer",
+        description: "Build end-to-end web applications",
+        skills: ["React", "Node.js", "Python"],
+        active: true
+      },
+      {
+        icon: "Code",
+        category: "Development",
+        title: "Java Developer",
+        description: "Develop enterprise Java applications",
+        skills: ["Java", "Spring", "Microservices"],
+        active: true
+      },
+      {
+        icon: "Code",
+        category: "Development",
+        title: ".NET Developer",
+        description: "Create applications using Microsoft .NET",
+        skills: ["C#", ".NET Core", "Azure"],
+        active: true
+      },
+      {
+        icon: "Network",
+        category: "Infrastructure",
+        title: "Network Administrator",
+        description: "Manage and maintain network infrastructure",
+        skills: ["Cisco", "Routing", "Firewalls"],
+        active: true
+      },
+      {
+        icon: "Network",
+        category: "Infrastructure",
+        title: "Systems Administrator",
+        description: "Maintain Unix/Linux server environments",
+        skills: ["Linux", "Unix", "Shell Scripting"],
+        active: true
+      },
+      {
+        icon: "BarChart3",
+        category: "Analytics",
+        title: "Data Analyst",
+        description: "Analyze data to drive business decisions",
+        skills: ["SQL", "Python", "Tableau"],
+        active: true
+      },
+      {
+        icon: "BarChart3",
+        category: "Analytics",
+        title: "QA Analyst",
+        description: "Ensure software quality through testing",
+        skills: ["Test Automation", "Selenium", "JIRA"],
+        active: true
+      },
+      {
+        icon: "Cog",
+        category: "ERP",
+        title: "SAP Consultant",
+        description: "Implement and customize SAP solutions",
+        skills: ["SAP FICO", "SAP MM", "SAP SD"],
+        active: true
+      },
+      {
+        icon: "Cog",
+        category: "ERP",
+        title: "Oracle EBS Consultant",
+        description: "Oracle E-Business Suite implementation",
+        skills: ["Oracle EBS", "PL/SQL", "Forms"],
+        active: true
+      },
+      {
+        icon: "HeadphonesIcon",
+        category: "Support",
+        title: "IT Support Specialist",
+        description: "Provide technical support to end users",
+        skills: ["Troubleshooting", "Windows", "Help Desk"],
+        active: true
+      },
+      {
+        icon: "BarChart3",
+        category: "Management",
+        title: "IT Project Manager",
+        description: "Lead and deliver IT projects successfully",
+        skills: ["Agile", "Scrum", "PMP"],
+        active: true
+      },
+      {
+        icon: "Shield",
+        category: "Compliance",
+        title: "SOX Compliance Analyst",
+        description: "Ensure Sarbanes-Oxley compliance",
+        skills: ["SOX", "Audit", "Risk Management"],
+        active: true
+      }
+    ];
+
+    // Seed trainings
+    for (const training of trainingsData) {
+      await this.createTraining(training);
+    }
+
+    // Seed IT roles
+    for (const role of rolesData) {
+      await this.createItRole(role);
+    }
   }
 }
 
