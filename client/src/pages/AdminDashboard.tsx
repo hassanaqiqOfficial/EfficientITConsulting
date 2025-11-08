@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { useQuery, useMutation } from "@tanstack/react-query";
+import { apiRequest, queryClient } from "@/lib/queryClient";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -9,7 +11,6 @@ import { Switch } from "@/components/ui/switch";
 import { 
   BarChart3, 
   Users, 
-  FileText, 
   MessageSquare, 
   Upload,
   Eye,
@@ -17,39 +18,62 @@ import {
   LogOut
 } from "lucide-react";
 import { useLocation } from "wouter";
+import { useToast } from "@/hooks/use-toast";
+import type { TrainingRegistration, ContactSubmission, Advertisement } from "@shared/schema";
 
 export default function AdminDashboard() {
   const [, setLocation] = useLocation();
   const [activeTab, setActiveTab] = useState("overview");
+  const { toast } = useToast();
 
-  //todo: remove mock functionality
-  const stats = {
-    registrations: 47,
-    contacts: 23,
-    activeAds: 3
-  };
+  const { data: stats } = useQuery<{ registrations: number; contacts: number; activeAds: number }>({
+    queryKey: ["/api/admin/stats"],
+  });
 
-  const mockRegistrations = [
-    { id: 1, name: "John Doe", email: "john@example.com", course: "Cyber Security", date: "2024-01-15" },
-    { id: 2, name: "Jane Smith", email: "jane@example.com", course: "Cloud Computing", date: "2024-01-14" },
-    { id: 3, name: "Mike Johnson", email: "mike@example.com", course: "AI", date: "2024-01-13" }
-  ];
+  const { data: registrations = [] } = useQuery<TrainingRegistration[]>({
+    queryKey: ["/api/training-registrations"],
+  });
 
-  const mockContacts = [
-    { id: 1, name: "Sarah Williams", subject: "IT Staffing", date: "2024-01-15", status: "new" },
-    { id: 2, name: "Tom Brown", subject: "Consulting", date: "2024-01-14", status: "replied" },
-    { id: 3, name: "Emily Davis", subject: "Training", date: "2024-01-13", status: "new" }
-  ];
+  const { data: contacts = [] } = useQuery<ContactSubmission[]>({
+    queryKey: ["/api/contact-submissions"],
+  });
 
-  const mockAds = [
-    { id: 1, title: "Homepage Hero Banner", position: "hero", active: true },
-    { id: 2, title: "Training Promotion", position: "sidebar", active: true },
-    { id: 3, title: "Special Offer", position: "footer", active: false }
-  ];
+  const { data: ads = [] } = useQuery<Advertisement[]>({
+    queryKey: ["/api/advertisements"],
+  });
+
+  const deleteAdMutation = useMutation({
+    mutationFn: async (id: string) => {
+      await apiRequest("DELETE", `/api/advertisements/${id}`, undefined);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/advertisements"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/admin/stats"] });
+      toast({ title: "Advertisement deleted successfully" });
+    },
+  });
+
+  const toggleAdMutation = useMutation({
+    mutationFn: async ({ id, active }: { id: string; active: boolean }) => {
+      await apiRequest("PATCH", `/api/advertisements/${id}/status`, { active });
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/advertisements"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/admin/stats"] });
+    },
+  });
+
+  const logoutMutation = useMutation({
+    mutationFn: async () => {
+      await apiRequest("POST", "/api/auth/logout", undefined);
+    },
+    onSuccess: () => {
+      setLocation("/admin");
+    },
+  });
 
   const handleLogout = () => {
-    console.log("Admin logged out");
-    setLocation("/admin");
+    logoutMutation.mutate();
   };
 
   return (
@@ -77,7 +101,7 @@ export default function AdminDashboard() {
               <Users className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold" data-testid="text-registrations-count">{stats.registrations}</div>
+              <div className="text-2xl font-bold" data-testid="text-registrations-count">{stats?.registrations ?? 0}</div>
               <p className="text-xs text-muted-foreground">Total students registered</p>
             </CardContent>
           </Card>
@@ -88,7 +112,7 @@ export default function AdminDashboard() {
               <MessageSquare className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold" data-testid="text-contacts-count">{stats.contacts}</div>
+              <div className="text-2xl font-bold" data-testid="text-contacts-count">{stats?.contacts ?? 0}</div>
               <p className="text-xs text-muted-foreground">Pending inquiries</p>
             </CardContent>
           </Card>
@@ -99,7 +123,7 @@ export default function AdminDashboard() {
               <BarChart3 className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold" data-testid="text-ads-count">{stats.activeAds}</div>
+              <div className="text-2xl font-bold" data-testid="text-ads-count">{stats?.activeAds ?? 0}</div>
               <p className="text-xs text-muted-foreground">Currently running</p>
             </CardContent>
           </Card>
@@ -154,15 +178,17 @@ export default function AdminDashboard() {
               </CardHeader>
               <CardContent>
                 <div className="space-y-4">
-                  {mockRegistrations.map((reg) => (
+                  {registrations.slice(0, 10).map((reg) => (
                     <div key={reg.id} className="flex items-center justify-between border-b pb-4 last:border-0">
                       <div>
-                        <p className="font-medium">{reg.name}</p>
+                        <p className="font-medium">{reg.fullName}</p>
                         <p className="text-sm text-muted-foreground">{reg.email}</p>
                         <Badge variant="secondary" className="mt-1">{reg.course}</Badge>
                       </div>
                       <div className="text-right">
-                        <p className="text-sm text-muted-foreground">{reg.date}</p>
+                        <p className="text-sm text-muted-foreground">
+                          {new Date(reg.createdAt).toLocaleDateString()}
+                        </p>
                         <Button size="sm" variant="ghost" className="mt-1" data-testid={`button-view-registration-${reg.id}`}>
                           <Eye className="h-4 w-4 mr-1" />
                           View
@@ -170,6 +196,9 @@ export default function AdminDashboard() {
                       </div>
                     </div>
                   ))}
+                  {registrations.length === 0 && (
+                    <p className="text-center text-muted-foreground py-4">No registrations yet</p>
+                  )}
                 </div>
               </CardContent>
             </Card>
@@ -183,17 +212,19 @@ export default function AdminDashboard() {
               </CardHeader>
               <CardContent>
                 <div className="space-y-4">
-                  {mockContacts.map((contact) => (
+                  {contacts.slice(0, 10).map((contact) => (
                     <div key={contact.id} className="flex items-center justify-between border-b pb-4 last:border-0">
                       <div>
-                        <p className="font-medium">{contact.name}</p>
+                        <p className="font-medium">{contact.fullName}</p>
                         <p className="text-sm text-muted-foreground">{contact.subject}</p>
                         <Badge variant={contact.status === "new" ? "default" : "secondary"} className="mt-1">
                           {contact.status === "new" ? "New" : "Replied"}
                         </Badge>
                       </div>
                       <div className="text-right">
-                        <p className="text-sm text-muted-foreground">{contact.date}</p>
+                        <p className="text-sm text-muted-foreground">
+                          {new Date(contact.createdAt).toLocaleDateString()}
+                        </p>
                         <Button size="sm" variant="ghost" className="mt-1" data-testid={`button-view-contact-${contact.id}`}>
                           <Eye className="h-4 w-4 mr-1" />
                           View
@@ -201,6 +232,9 @@ export default function AdminDashboard() {
                       </div>
                     </div>
                   ))}
+                  {contacts.length === 0 && (
+                    <p className="text-center text-muted-foreground py-4">No contact submissions yet</p>
+                  )}
                 </div>
               </CardContent>
             </Card>
@@ -239,7 +273,7 @@ export default function AdminDashboard() {
               </CardHeader>
               <CardContent>
                 <div className="space-y-4">
-                  {mockAds.map((ad) => (
+                  {ads.map((ad) => (
                     <div key={ad.id} className="flex items-center justify-between border-b pb-4 last:border-0">
                       <div>
                         <p className="font-medium">{ad.title}</p>
@@ -248,14 +282,27 @@ export default function AdminDashboard() {
                       <div className="flex items-center space-x-3">
                         <div className="flex items-center space-x-2">
                           <Label htmlFor={`ad-active-${ad.id}`} className="text-sm">Active</Label>
-                          <Switch id={`ad-active-${ad.id}`} checked={ad.active} data-testid={`switch-ad-${ad.id}`} />
+                          <Switch 
+                            id={`ad-active-${ad.id}`} 
+                            checked={ad.active} 
+                            onCheckedChange={(checked) => toggleAdMutation.mutate({ id: ad.id, active: checked })}
+                            data-testid={`switch-ad-${ad.id}`} 
+                          />
                         </div>
-                        <Button size="sm" variant="ghost" data-testid={`button-delete-ad-${ad.id}`}>
+                        <Button 
+                          size="sm" 
+                          variant="ghost" 
+                          onClick={() => deleteAdMutation.mutate(ad.id)}
+                          data-testid={`button-delete-ad-${ad.id}`}
+                        >
                           <Trash2 className="h-4 w-4" />
                         </Button>
                       </div>
                     </div>
                   ))}
+                  {ads.length === 0 && (
+                    <p className="text-center text-muted-foreground py-4">No advertisements yet</p>
+                  )}
                 </div>
               </CardContent>
             </Card>

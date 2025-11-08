@@ -9,11 +9,13 @@ import {
   type InsertAdvertisement
 } from "@shared/schema";
 import { randomUUID } from "crypto";
+import bcrypt from "bcrypt";
 
 export interface IStorage {
   getUser(id: string): Promise<User | undefined>;
   getUserByUsername(username: string): Promise<User | undefined>;
   createUser(user: InsertUser): Promise<User>;
+  verifyPassword(plainPassword: string, hashedPassword: string): Promise<boolean>;
   
   createTrainingRegistration(registration: InsertTrainingRegistration): Promise<TrainingRegistration>;
   getTrainingRegistrations(): Promise<TrainingRegistration[]>;
@@ -42,6 +44,18 @@ export class MemStorage implements IStorage {
     this.trainingRegistrations = new Map();
     this.contactSubmissions = new Map();
     this.advertisements = new Map();
+    
+    this.initializeDefaultAdmin();
+  }
+
+  private async initializeDefaultAdmin() {
+    const adminId = randomUUID();
+    const hashedPassword = await bcrypt.hash("admin123", 10);
+    this.users.set(adminId, {
+      id: adminId,
+      username: "admin",
+      password: hashedPassword,
+    });
   }
 
   async getUser(id: string): Promise<User | undefined> {
@@ -56,9 +70,14 @@ export class MemStorage implements IStorage {
 
   async createUser(insertUser: InsertUser): Promise<User> {
     const id = randomUUID();
-    const user: User = { ...insertUser, id };
+    const hashedPassword = await bcrypt.hash(insertUser.password, 10);
+    const user: User = { ...insertUser, password: hashedPassword, id };
     this.users.set(id, user);
     return user;
+  }
+
+  async verifyPassword(plainPassword: string, hashedPassword: string): Promise<boolean> {
+    return await bcrypt.compare(plainPassword, hashedPassword);
   }
 
   async createTrainingRegistration(registration: InsertTrainingRegistration): Promise<TrainingRegistration> {
