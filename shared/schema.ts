@@ -120,13 +120,11 @@ export const insertItRoleSchema = createInsertSchema(itRoles).omit({
 export const insertSuccessStorySchema = createInsertSchema(successStories).omit({
   id: true,
   createdAt: true,
-  mediaPath: true,
 });
 
 export const insertBlogSchema = createInsertSchema(blogs).omit({
   id: true,
   createdAt: true,
-  mediaPath: true,
 });
 
 export type InsertUser = z.infer<typeof insertUserSchema>;

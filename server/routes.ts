@@ -7,7 +7,13 @@ import {
   insertAdvertisementSchema,
   insertUserSchema,
   insertTrainingSchema,
-  insertItRoleSchema
+  insertItRoleSchema,
+  insertSuccessStorySchema,
+  insertBlogSchema,
+  type SuccessStory,
+  type InsertSuccessStory,
+  type Blog,
+  type InsertBlog
 } from "@shared/schema";
 import multer from "multer";
 import path from "path";
@@ -48,6 +54,68 @@ const upload = multer({
       cb(null, true);
     } else {
       cb(new Error('Invalid file type. Only PNG, JPEG, and WebP images are allowed.'));
+    }
+  }
+});
+
+const successStoriesDir = path.join(process.cwd(), "uploads", "success-stories");
+if (!fs.existsSync(successStoriesDir)) {
+  fs.mkdirSync(successStoriesDir, { recursive: true });
+}
+
+const successStoriesStorage = multer.diskStorage({
+  destination: function (req, file, cb) {
+    cb(null, successStoriesDir);
+  },
+  filename: function (req, file, cb) {
+    const uniqueId = randomUUID();
+    const ext = path.extname(file.originalname);
+    cb(null, `story-${uniqueId}${ext}`);
+  }
+});
+
+const uploadSuccessStory = multer({
+  storage: successStoriesStorage,
+  limits: {
+    fileSize: 10 * 1024 * 1024
+  },
+  fileFilter: function (req, file, cb) {
+    const allowedTypes = ['image/png', 'image/jpeg', 'image/jpg', 'image/webp', 'video/mp4', 'video/webm', 'video/ogg'];
+    if (allowedTypes.includes(file.mimetype)) {
+      cb(null, true);
+    } else {
+      cb(new Error('Invalid file type. Only images (PNG, JPEG, WebP) and videos (MP4, WebM, OGG) are allowed.'));
+    }
+  }
+});
+
+const blogsDir = path.join(process.cwd(), "uploads", "blogs");
+if (!fs.existsSync(blogsDir)) {
+  fs.mkdirSync(blogsDir, { recursive: true });
+}
+
+const blogsStorage = multer.diskStorage({
+  destination: function (req, file, cb) {
+    cb(null, blogsDir);
+  },
+  filename: function (req, file, cb) {
+    const uniqueId = randomUUID();
+    const ext = path.extname(file.originalname);
+    cb(null, `blog-${uniqueId}${ext}`);
+  }
+});
+
+const uploadBlog = multer({
+  storage: blogsStorage,
+  limits: {
+    fileSize: 10 * 1024 * 1024
+  },
+  fileFilter: function (req, file, cb) {
+    const allowedTypes = ['image/png', 'image/jpeg', 'image/jpg', 'image/webp', 'video/mp4', 'video/webm', 'video/ogg'];
+    if (allowedTypes.includes(file.mimetype)) {
+      cb(null, true);
+    } else {
+      cb(new Error('Invalid file type. Only images (PNG, JPEG, WebP) and videos (MP4, WebM, OGG) are allowed.'));
     }
   }
 });
@@ -296,6 +364,168 @@ export async function registerRoutes(app: Express): Promise<Server> {
     const deleted = await storage.deleteItRole(req.params.id);
     if (!deleted) {
       return res.status(404).json({ error: "IT role not found" });
+    }
+    res.json({ success: true });
+  });
+
+  app.post("/api/success-stories", requireAuth, uploadSuccessStory.single('media'), handleMulterError, async (req: Request, res: Response) => {
+    try {
+      const mediaPath = req.file ? `/uploads/success-stories/${req.file.filename}` : null;
+      const mediaType = req.file ? (req.file.mimetype.startsWith('video/') ? 'video' : 'image') : null;
+      
+      const data = insertSuccessStorySchema.parse({
+        title: req.body.title,
+        content: req.body.content,
+        author: req.body.author,
+        mediaType,
+        active: req.body.active === 'true' || req.body.active === true
+      });
+      
+      const story = await storage.createSuccessStory({
+        title: data.title,
+        content: data.content,
+        author: data.author,
+        mediaType: data.mediaType,
+        mediaPath,
+        active: data.active
+      });
+      res.json(story);
+    } catch (error) {
+      cleanupUploadedFile(req);
+      
+      if (error instanceof Error && error.message.includes('file type')) {
+        return res.status(400).json({ error: error.message });
+      }
+      
+      res.status(400).json({ error: "Invalid success story data" });
+    }
+  });
+
+  app.get("/api/success-stories", async (req, res) => {
+    const stories = await storage.getActiveSuccessStories();
+    res.json(stories);
+  });
+
+  app.get("/api/admin/success-stories", requireAuth, async (req, res) => {
+    const stories = await storage.getSuccessStories();
+    res.json(stories);
+  });
+
+  app.patch("/api/success-stories/:id", requireAuth, async (req, res) => {
+    try {
+      const data = insertSuccessStorySchema.partial().parse(req.body);
+      const updated = await storage.updateSuccessStory(req.params.id, data);
+      if (!updated) {
+        return res.status(404).json({ error: "Success story not found" });
+      }
+      res.json(updated);
+    } catch (error) {
+      res.status(400).json({ error: "Invalid success story data" });
+    }
+  });
+
+  app.delete("/api/success-stories/:id", requireAuth, async (req, res) => {
+    const story = await storage.getSuccessStory(req.params.id);
+    if (!story) {
+      return res.status(404).json({ error: "Success story not found" });
+    }
+    
+    if (story.mediaPath) {
+      try {
+        const mediaPath = path.join(process.cwd(), story.mediaPath.substring(1));
+        if (fs.existsSync(mediaPath)) {
+          fs.unlinkSync(mediaPath);
+        }
+      } catch (error) {
+        console.error('Failed to delete media file:', error);
+      }
+    }
+    
+    const deleted = await storage.deleteSuccessStory(req.params.id);
+    if (!deleted) {
+      return res.status(404).json({ error: "Success story not found" });
+    }
+    res.json({ success: true });
+  });
+
+  app.post("/api/blogs", requireAuth, uploadBlog.single('media'), handleMulterError, async (req: Request, res: Response) => {
+    try {
+      const mediaPath = req.file ? `/uploads/blogs/${req.file.filename}` : null;
+      const mediaType = req.file ? (req.file.mimetype.startsWith('video/') ? 'video' : 'image') : null;
+      
+      const data = insertBlogSchema.parse({
+        title: req.body.title,
+        content: req.body.content,
+        author: req.body.author,
+        excerpt: req.body.excerpt,
+        mediaType,
+        active: req.body.active === 'true' || req.body.active === true
+      });
+      
+      const blog = await storage.createBlog({
+        title: data.title,
+        content: data.content,
+        author: data.author,
+        excerpt: data.excerpt,
+        mediaType: data.mediaType,
+        mediaPath,
+        active: data.active
+      });
+      res.json(blog);
+    } catch (error) {
+      cleanupUploadedFile(req);
+      
+      if (error instanceof Error && error.message.includes('file type')) {
+        return res.status(400).json({ error: error.message });
+      }
+      
+      res.status(400).json({ error: "Invalid blog data" });
+    }
+  });
+
+  app.get("/api/blogs", async (req, res) => {
+    const blogs = await storage.getActiveBlogs();
+    res.json(blogs);
+  });
+
+  app.get("/api/admin/blogs", requireAuth, async (req, res) => {
+    const blogs = await storage.getBlogs();
+    res.json(blogs);
+  });
+
+  app.patch("/api/blogs/:id", requireAuth, async (req, res) => {
+    try {
+      const data = insertBlogSchema.partial().parse(req.body);
+      const updated = await storage.updateBlog(req.params.id, data);
+      if (!updated) {
+        return res.status(404).json({ error: "Blog not found" });
+      }
+      res.json(updated);
+    } catch (error) {
+      res.status(400).json({ error: "Invalid blog data" });
+    }
+  });
+
+  app.delete("/api/blogs/:id", requireAuth, async (req, res) => {
+    const blog = await storage.getBlog(req.params.id);
+    if (!blog) {
+      return res.status(404).json({ error: "Blog not found" });
+    }
+    
+    if (blog.mediaPath) {
+      try {
+        const mediaPath = path.join(process.cwd(), blog.mediaPath.substring(1));
+        if (fs.existsSync(mediaPath)) {
+          fs.unlinkSync(mediaPath);
+        }
+      } catch (error) {
+        console.error('Failed to delete media file:', error);
+      }
+    }
+    
+    const deleted = await storage.deleteBlog(req.params.id);
+    if (!deleted) {
+      return res.status(404).json({ error: "Blog not found" });
     }
     res.json({ success: true });
   });
