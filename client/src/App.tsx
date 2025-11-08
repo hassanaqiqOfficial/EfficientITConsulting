@@ -54,12 +54,6 @@ export default function App() {
           <Switch>
             <Route path="/admin" component={AdminLogin} />
             <Route path="/admin/dashboard" component={AdminDashboard} />
-            <Route path="/registration">
-              <RegistrationPage />
-            </Route>
-            <Route path="/contact">
-              <ContactPage />
-            </Route>
             <Route>
               <Layout>
                 <Router />
