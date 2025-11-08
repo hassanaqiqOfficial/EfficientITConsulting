@@ -198,29 +198,43 @@ export default function AdminDashboard() {
                 <CardDescription>Manage student registrations</CardDescription>
               </CardHeader>
               <CardContent>
-                <div className="space-y-4">
-                  {registrations.slice(0, 10).map((reg) => (
-                    <div key={reg.id} className="flex items-center justify-between border-b pb-4 last:border-0">
-                      <div>
-                        <p className="font-medium">{reg.fullName}</p>
-                        <p className="text-sm text-muted-foreground">{reg.email}</p>
-                        <Badge variant="secondary" className="mt-1">{reg.course}</Badge>
+                {registrationsLoading ? (
+                  <div className="space-y-4">
+                    {[...Array(3)].map((_, i) => (
+                      <div key={i} className="flex items-center justify-between border-b pb-4">
+                        <div className="space-y-2 flex-1">
+                          <div className="h-4 bg-muted rounded w-1/3 animate-pulse" />
+                          <div className="h-3 bg-muted rounded w-1/2 animate-pulse" />
+                          <div className="h-5 bg-muted rounded w-20 animate-pulse" />
+                        </div>
                       </div>
-                      <div className="text-right">
-                        <p className="text-sm text-muted-foreground">
-                          {new Date(reg.createdAt).toLocaleDateString()}
-                        </p>
-                        <Button size="sm" variant="ghost" className="mt-1" data-testid={`button-view-registration-${reg.id}`}>
-                          <Eye className="h-4 w-4 mr-1" />
-                          View
-                        </Button>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="space-y-4">
+                    {registrations.slice(0, 10).map((reg) => (
+                      <div key={reg.id} className="flex items-center justify-between border-b pb-4 last:border-0">
+                        <div>
+                          <p className="font-medium">{reg.fullName}</p>
+                          <p className="text-sm text-muted-foreground">{reg.email}</p>
+                          <Badge variant="secondary" className="mt-1">{reg.course}</Badge>
+                        </div>
+                        <div className="text-right">
+                          <p className="text-sm text-muted-foreground">
+                            {new Date(reg.createdAt).toLocaleDateString()}
+                          </p>
+                          <Button size="sm" variant="ghost" className="mt-1" data-testid={`button-view-registration-${reg.id}`}>
+                            <Eye className="h-4 w-4 mr-1" />
+                            View
+                          </Button>
+                        </div>
                       </div>
-                    </div>
-                  ))}
-                  {registrations.length === 0 && (
-                    <p className="text-center text-muted-foreground py-4">No registrations yet</p>
-                  )}
-                </div>
+                    ))}
+                    {!registrationsLoading && registrations.length === 0 && (
+                      <p className="text-center text-muted-foreground py-4">No registrations yet. Forms submitted by visitors will appear here.</p>
+                    )}
+                  </div>
+                )}
               </CardContent>
             </Card>
           </TabsContent>
@@ -232,31 +246,45 @@ export default function AdminDashboard() {
                 <CardDescription>Review and respond to inquiries</CardDescription>
               </CardHeader>
               <CardContent>
-                <div className="space-y-4">
-                  {contacts.slice(0, 10).map((contact) => (
-                    <div key={contact.id} className="flex items-center justify-between border-b pb-4 last:border-0">
-                      <div>
-                        <p className="font-medium">{contact.fullName}</p>
-                        <p className="text-sm text-muted-foreground">{contact.subject}</p>
-                        <Badge variant={contact.status === "new" ? "default" : "secondary"} className="mt-1">
-                          {contact.status === "new" ? "New" : "Replied"}
-                        </Badge>
+                {contactsLoading ? (
+                  <div className="space-y-4">
+                    {[...Array(3)].map((_, i) => (
+                      <div key={i} className="flex items-center justify-between border-b pb-4">
+                        <div className="space-y-2 flex-1">
+                          <div className="h-4 bg-muted rounded w-1/3 animate-pulse" />
+                          <div className="h-3 bg-muted rounded w-1/2 animate-pulse" />
+                          <div className="h-5 bg-muted rounded w-16 animate-pulse" />
+                        </div>
                       </div>
-                      <div className="text-right">
-                        <p className="text-sm text-muted-foreground">
-                          {new Date(contact.createdAt).toLocaleDateString()}
-                        </p>
-                        <Button size="sm" variant="ghost" className="mt-1" data-testid={`button-view-contact-${contact.id}`}>
-                          <Eye className="h-4 w-4 mr-1" />
-                          View
-                        </Button>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="space-y-4">
+                    {contacts.slice(0, 10).map((contact) => (
+                      <div key={contact.id} className="flex items-center justify-between border-b pb-4 last:border-0">
+                        <div>
+                          <p className="font-medium">{contact.fullName}</p>
+                          <p className="text-sm text-muted-foreground">{contact.subject}</p>
+                          <Badge variant={contact.status === "new" ? "default" : "secondary"} className="mt-1">
+                            {contact.status === "new" ? "New" : "Replied"}
+                          </Badge>
+                        </div>
+                        <div className="text-right">
+                          <p className="text-sm text-muted-foreground">
+                            {new Date(contact.createdAt).toLocaleDateString()}
+                          </p>
+                          <Button size="sm" variant="ghost" className="mt-1" data-testid={`button-view-contact-${contact.id}`}>
+                            <Eye className="h-4 w-4 mr-1" />
+                            View
+                          </Button>
+                        </div>
                       </div>
-                    </div>
-                  ))}
-                  {contacts.length === 0 && (
-                    <p className="text-center text-muted-foreground py-4">No contact submissions yet</p>
-                  )}
-                </div>
+                    ))}
+                    {!contactsLoading && contacts.length === 0 && (
+                      <p className="text-center text-muted-foreground py-4">No contact submissions yet. Forms submitted by visitors will appear here.</p>
+                    )}
+                  </div>
+                )}
               </CardContent>
             </Card>
           </TabsContent>
