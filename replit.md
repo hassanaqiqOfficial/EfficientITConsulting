@@ -6,7 +6,24 @@ This is a full-stack web application for Efficient IT Consulting, an enterprise 
 
 ## Recent Changes (November 8, 2025)
 
-**Client Testimonials Enhancement** (Latest):
+**Consulting Page Service Expansion** (Latest):
+- Expanded consulting services from 6 to 10 comprehensive offerings
+- Added specific services requested: VAPT, Oracle consultation, web/mobile development, incident response
+- Services now include:
+  - Cyber Security VAPT Services (vulnerability assessment and penetration testing)
+  - Cyber Security Compliance Audit (security audits and compliance)
+  - Web & Mobile App Development (custom software product development)
+  - Incident Response & Management (security incident response)
+  - Oracle Consultation & Implementation (Oracle database services)
+  - Data Management & Modernization (data systems optimization)
+  - Infrastructure Optimization (IT infrastructure enhancement)
+  - Cloud Migration & Strategy (AWS, Azure, GCP)
+  - Technology Implementation (technology adoption guidance)
+  - Business Continuity Planning (disaster recovery)
+- Each service has distinct icon for visual differentiation
+- Aligns with home page features and client testimonials
+
+**Client Testimonials Enhancement**:
 - Added testimonial about Cyber Security VAPT (Vulnerability Assessment and Penetration Testing) services
   - Features Chief Information Security Officer from SecureBank Financial
   - Highlights vulnerability identification, security audit, penetration testing, and compliance
