@@ -12,14 +12,33 @@ Preferred communication style: Simple, everyday language.
 
 ## Recent Changes (November 8, 2025)
 
-**Advertisement Management System** (Latest):
+**Advertisement Image Upload System** (Latest):
+- Changed advertisement system from URL-based images to file upload capability
+- Integrated Multer middleware for secure multipart file handling with validation:
+  - File type restrictions: PNG, JPEG, WebP only
+  - File size limit: 5MB maximum
+  - Comprehensive error handling with meaningful user feedback
+- Image upload features in admin panel:
+  - File selection with hidden input triggered by styled button
+  - Real-time image preview after file selection
+  - Remove image functionality before submission
+  - FormData submission instead of JSON for multipart uploads
+- Backend file management:
+  - Files stored in `uploads/ads/` directory with unique UUID filenames
+  - Static file serving configured at `/uploads` route
+  - Automatic file cleanup on advertisement deletion
+  - Proper error handling with shared cleanup helper
+- Schema update: Changed from `imageUrl` (text) to `imagePath` (local file path)
+- All uploaded images display on public home page via served static paths
+- Real-time cache invalidation ensures ads appear/disappear immediately when created, toggled, or deleted
+
+**Advertisement Management System**:
 - Implemented complete advertisement upload and management functionality in admin panel
 - Added "Create New Advertisement" form with proper validation using React Hook Form + Zod schemas
-- Form fields: Title (required), Position/Category (required), Image URL (optional), Active status toggle
+- Form fields: Title (required), Position/Category (required), Image Upload (optional), Active status toggle
 - Created `AdvertisementsSection` component that displays active ads on the home page under "Current Opportunities"
 - Added public API endpoint `/api/public/advertisements` that returns only active advertisements
 - Implemented server-side filtering via `storage.getActiveAdvertisements()` method for security
-- Real-time cache invalidation ensures ads appear/disappear immediately when created, toggled, or deleted
 - Responsive grid layout (1 column mobile, 2 tablet, 3 desktop) for advertisement cards
 - Admin can toggle active status and delete advertisements from the dashboard
 
@@ -178,19 +197,30 @@ The advertisement system allows admins to create and manage promotional content 
 1. **Admin Creates Advertisement**: In the Admin Dashboard (`/admin/dashboard`), navigate to the "Advertisements" tab and fill out the form:
    - **Title** (required): e.g., "Senior Full Stack Developer"
    - **Position/Category** (required): e.g., "Remote - Full Time"
-   - **Image URL** (optional): URL to an externally hosted image
+   - **Image Upload** (optional): Upload an image file (PNG, JPEG, or WebP, max 5MB)
    - **Active Status** (toggle): Whether the ad should be displayed publicly
 
-2. **Data Storage**: Form submissions are validated using Zod schemas and stored via `/api/advertisements` POST endpoint in the in-memory storage (can be migrated to database).
+2. **Image Upload Process**: 
+   - Click "Select Image" button to choose a file
+   - Preview appears immediately after selection
+   - Option to remove image before submission
+   - Form submits as multipart/form-data to handle file uploads
+   - Backend validates file type and size using Multer middleware
+   - Files stored in `uploads/ads/` with unique UUID filenames
+   - Validation errors return clear 400 responses with actionable messages
 
-3. **Public Display**: Active advertisements are displayed on the home page under the "Current Opportunities" section via `/api/public/advertisements` GET endpoint. The public endpoint uses `storage.getActiveAdvertisements()` to return only active ads server-side for security.
+3. **Data Storage**: Form submissions are validated using Zod schemas and stored via `/api/advertisements` POST endpoint in the in-memory storage (can be migrated to database). Uploaded images are stored on disk with paths saved in the database.
 
-4. **Admin Management**: Admins can:
+4. **Public Display**: Active advertisements are displayed on the home page under the "Current Opportunities" section via `/api/public/advertisements` GET endpoint. The public endpoint uses `storage.getActiveAdvertisements()` to return only active ads server-side for security. Images are served via the static `/uploads` route.
+
+5. **Admin Management**: Admins can:
    - Toggle advertisements active/inactive (immediately appears/disappears from home page)
-   - Delete advertisements
+   - Delete advertisements (automatically removes image file from disk)
    - View all advertisements (both active and inactive)
 
-5. **Cache Invalidation**: All advertisement mutations (create, toggle, delete) invalidate both admin and public TanStack Query caches, ensuring the home page immediately reflects changes.
+6. **Cache Invalidation**: All advertisement mutations (create, toggle, delete) invalidate both admin and public TanStack Query caches, ensuring the home page immediately reflects changes.
+
+7. **File Cleanup**: When an advertisement is deleted, the associated image file is automatically removed from the server's filesystem to prevent orphaned files.
 
 **Note**: The "Apply Now" button on advertisement cards directs visitors to the contact form page.
 
