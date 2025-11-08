@@ -26,6 +26,8 @@ export default function Navigation() {
     { href: "/outsourcing", label: "Employee Outsourcing" },
     { href: "/training", label: "IT Training" },
     { href: "/roles", label: "IT Roles" },
+    { href: "/success-stories", label: "Success Stories" },
+    { href: "/blogs", label: "Blogs" },
   ];
 
   return (
