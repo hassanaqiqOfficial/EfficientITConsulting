@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { useMutation } from "@tanstack/react-query";
+import { apiRequest } from "@/lib/queryClient";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -6,9 +8,11 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Mail, Phone, MapPin, CheckCircle2 } from "lucide-react";
+import { useToast } from "@/hooks/use-toast";
 
 export default function ContactPage() {
   const [submitted, setSubmitted] = useState(false);
+  const { toast } = useToast();
   const [formData, setFormData] = useState({
     fullName: "",
     email: "",
@@ -17,10 +21,25 @@ export default function ContactPage() {
     message: ""
   });
 
+  const contactMutation = useMutation({
+    mutationFn: async (data: typeof formData) => {
+      return await apiRequest("POST", "/api/contact-submissions", data);
+    },
+    onSuccess: () => {
+      setSubmitted(true);
+    },
+    onError: () => {
+      toast({
+        title: "Submission Failed",
+        description: "Please check your information and try again.",
+        variant: "destructive",
+      });
+    },
+  });
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    console.log("Contact form submitted:", formData);
-    setSubmitted(true);
+    contactMutation.mutate(formData);
   };
 
   const updateFormData = (field: string, value: string) => {
@@ -41,7 +60,19 @@ export default function ContactPage() {
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <Button onClick={() => setSubmitted(false)} data-testid="button-send-another">
+            <Button 
+              onClick={() => {
+                setSubmitted(false);
+                setFormData({
+                  fullName: "",
+                  email: "",
+                  phone: "",
+                  subject: "",
+                  message: ""
+                });
+              }} 
+              data-testid="button-send-another"
+            >
               Send Another Message
             </Button>
           </CardContent>
@@ -180,8 +211,13 @@ export default function ContactPage() {
                     />
                   </div>
 
-                  <Button type="submit" className="w-full" data-testid="button-submit">
-                    Send Message
+                  <Button 
+                    type="submit" 
+                    className="w-full" 
+                    disabled={contactMutation.isPending}
+                    data-testid="button-submit"
+                  >
+                    {contactMutation.isPending ? "Sending..." : "Send Message"}
                   </Button>
                 </form>
               </CardContent>

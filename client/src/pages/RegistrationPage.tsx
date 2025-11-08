@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { useMutation } from "@tanstack/react-query";
+import { apiRequest } from "@/lib/queryClient";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -7,9 +9,11 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Textarea } from "@/components/ui/textarea";
 import { Progress } from "@/components/ui/progress";
 import { CheckCircle2 } from "lucide-react";
+import { useToast } from "@/hooks/use-toast";
 
 export default function RegistrationPage() {
   const [step, setStep] = useState(1);
+  const { toast } = useToast();
   const [formData, setFormData] = useState({
     fullName: "",
     email: "",
@@ -18,6 +22,22 @@ export default function RegistrationPage() {
     experience: "",
     paymentAmount: "",
     message: ""
+  });
+
+  const registrationMutation = useMutation({
+    mutationFn: async (data: typeof formData) => {
+      return await apiRequest("POST", "/api/training-registrations", data);
+    },
+    onSuccess: () => {
+      setStep(4);
+    },
+    onError: () => {
+      toast({
+        title: "Registration Failed",
+        description: "Please check your information and try again.",
+        variant: "destructive",
+      });
+    },
   });
 
   const courses = [
@@ -42,8 +62,7 @@ export default function RegistrationPage() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    console.log("Form submitted:", formData);
-    setStep(4);
+    registrationMutation.mutate(formData);
   };
 
   const updateFormData = (field: string, value: string) => {
@@ -66,7 +85,21 @@ export default function RegistrationPage() {
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <Button onClick={() => setStep(1)} data-testid="button-register-another">
+            <Button 
+              onClick={() => {
+                setStep(1);
+                setFormData({
+                  fullName: "",
+                  email: "",
+                  phone: "",
+                  course: "",
+                  experience: "",
+                  paymentAmount: "",
+                  message: ""
+                });
+              }} 
+              data-testid="button-register-another"
+            >
               Register Another Student
             </Button>
           </CardContent>
@@ -220,9 +253,10 @@ export default function RegistrationPage() {
                 <Button
                   type="submit"
                   className={step === 1 ? "ml-auto" : ""}
+                  disabled={registrationMutation.isPending}
                   data-testid={step === 3 ? "button-submit" : "button-next"}
                 >
-                  {step === 3 ? "Submit Registration" : "Next"}
+                  {step === 3 && registrationMutation.isPending ? "Submitting..." : step === 3 ? "Submit Registration" : "Next"}
                 </Button>
               </div>
             </form>
