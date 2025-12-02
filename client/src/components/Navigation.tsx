@@ -37,6 +37,7 @@ export default function Navigation() {
     { href: "/", label: "Home" },
     { href: "/success-stories", label: "Success Stories" },
     { href: "/blogs", label: "Blogs" },
+    { href: "/team", label: "Our Team" },
   ];
 
   const isServicePageActive = serviceLinks.some(link => location === link.href);

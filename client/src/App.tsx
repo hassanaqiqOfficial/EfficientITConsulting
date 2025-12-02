@@ -14,6 +14,7 @@ import TrainingPage from "@/pages/TrainingPage";
 import RolesPage from "@/pages/RolesPage";
 import SuccessStoriesPage from "@/pages/SuccessStoriesPage";
 import BlogsPage from "@/pages/BlogsPage";
+import TeamPage from "@/pages/TeamPage";
 import RegistrationPage from "@/pages/RegistrationPage";
 import ContactPage from "@/pages/ContactPage";
 import AdminLogin from "@/pages/AdminLogin";
@@ -31,6 +32,7 @@ function Router() {
       <Route path="/roles" component={RolesPage} />
       <Route path="/success-stories" component={SuccessStoriesPage} />
       <Route path="/blogs" component={BlogsPage} />
+      <Route path="/team" component={TeamPage} />
       <Route path="/registration" component={RegistrationPage} />
       <Route path="/contact" component={ContactPage} />
       <Route path="/admin" component={AdminLogin} />

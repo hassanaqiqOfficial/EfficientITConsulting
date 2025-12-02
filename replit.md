@@ -6,7 +6,14 @@ This is a full-stack web application for Efficient IT Consulting, an enterprise 
 
 ## Recent Changes (November 8, 2025)
 
-**Updated Branding Assets** (Latest):
+**Our Team Page** (Latest):
+- Added new "Our Team" page showcasing senior management
+- Card view layout with profile images and roles
+- Team members: Rana Navid (CEO), Osama Kamran (CISO), Nimra (HR & Admin Manager), Hassan (Senior Web Developer)
+- Navigation updated with "Our Team" link
+- Placeholder images used (can be replaced via client/src/pages/TeamPage.tsx)
+
+**Updated Branding Assets**:
 - Replaced favicon with new blue hexagonal icon design
 - Updated navigation logo with professional "EFFICIENT IT CONSULTING" branding
 - Enhanced visual identity throughout the website
